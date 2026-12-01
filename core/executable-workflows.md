@@ -18,3 +18,6 @@ Use the same evidence, dialogue, scope, profile/variant and approval rules in co
 
 ## Narrow edits
 For proofread, edit_selected and format_only, use scripts.scope_edit with an exact approved patch and source hash, or a capable authorized host editor that preserves all unselected content. See docs/SCOPE_EDIT.md. Do not use full reconstruction for these modes. For unsupported complex structures, provide a scoped proposal and BLOCKED rather than flattening the original.
+
+## Reviewed fit and ATS
+Use scripts.job_review.review_job and matrix with exact authorized JD quotations and reviewed candidate evidence. Use scripts.ats_review.audit on each actual DOCX/PDF separately with the expected field inventory. Read docs/JOB_AND_ATS_REVIEW.md; no composite score, no unsupported match, no visual PASS without rendering.
