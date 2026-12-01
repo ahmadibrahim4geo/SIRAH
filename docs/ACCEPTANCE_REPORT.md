@@ -5,3 +5,9 @@ Standalone snapshot assembled directly from seven canonical policy files with an
 
 ## Second implementation checkpoint
 New Python source adapters, conservative credential candidates, opt-in GitHub snapshot and OCR, linear document export, extended versioning/JD/order helpers and deterministic packaging builder authored. Python/Node tests written, not yet verified in this report. No native platform tests, real OCR, actual PDF/Word rendering, live repo adapter exercise or semantic claim audit. All T01–T85 remain individually unaccepted pending complete scenario execution.
+
+## Verified CI checkpoint (2026-12-01)
+- Source commit: 7ec589490ef0b852f6da90bf30f7662b3dcde4f0.
+- [Actions run 46678404019](https://github.com/ahmadibrahim4geo/SIRAH/actions/runs/46678404019), job 142752618573: SUCCESS; Python 3.14.4, Node 24.22.3.
+- Actual 22 Python unittest cases passed, 14 Node test cases passed; zero failures shown. Standalone rebuild diff and both temporary ZIP SHA-256 checks passed. These are synthetic deterministic tests, not all 85 acceptance scenarios.
+- Real native Word/PDF visual review, actual OCR/PDF extraction and live GitHub network path, multi-platform smoke tests, semantic evaluation and full hostile input sandbox audit NOT_RUN. No production certification.

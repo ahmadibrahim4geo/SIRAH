@@ -39,24 +39,41 @@ Record source coverage, scope, tools, checks, actual outputs and limits. PASS on
 
 ---
 
+# Task contract
+For a complex task, record taskId, mode, allowedOperations, forbiddenOperations, sourceIds and exact scope, outputLocale, output formats, executionMode (ADVISE_ONLY / EXECUTE_LOCAL / EXECUTE_AUTHORIZED_REMOTE / HYBRID), protected fields, permission and required confirmations. For simple tasks maintain the same constraints without forcing a formal form.
+
+- A pasted description of a credential is a valid self-report. No required upload or certificate to proceed if user-confirmed.
+- A path string in a chatbot is not file access. Offer upload/text or an authorized local adapter; never scan the user's device.
+- A GitHub link authorizes bounded inspection for the specified purpose, not clone execution, arbitrary account access, modification, or public disclosure of private data.
+- Confirm which person is the subject of a credential when ambiguous, actual contribution to a project, dates or skill use only when materially unresolved. Do not repeat questions or force a long interview for complete CV+JD.
+- Design reference provides style only, not career facts. No personal content from another person's CV.
+- In a narrow spelling or formatting task preserve factual content and original files. Never invent new claim IDs for unsupported paraphrases.
+- Decisions over scope and new facts must be explicit and version bound. A user can approve all clear edits together; no per-word confirmation ritual. Unknown and deferred are not permission.
+- Use a private directory outside the public repository, no automatic persistence. Keep reports and evidence separate from public-facing CV. 
+- Deliver actual output only, with status and limitations. No ATS score or hiring probability without legitimate evidence; local ordered-presence tests are not commercial ATS certification.
+
+---
+
 # Task routing
-Task and execution capability are independent. Before any work identify mode, authorized roots/URLs, protected fields, formats, locale and approval conditions. Source modes: chat, upload, local, repository, web, hybrid. If unsupported return BLOCKED/NOT_RUN and offer text input/output.
+Task and execution capability are independent. Identify the request, authorized roots/URLs, protected fields, requested formats, locale and approval conditions before work. Use the task contract and choose the relevant function described in this standalone. The module IDs below identify functional responsibilities; apply the corresponding standalone instructions without accessing unavailable files.
 
-| Mode | Work |
+| Mode | Functional responsibilities |
 |---|---|
-| read_only / advisory / analyze | intake-advisory, resume-ingestion, cv-review; no edit |
-| create / rebuild | career-profile, cv-creator, fact-verification, language, design, export, QA |
-| proofread | language, fact-verification, QA; no content reordering |
-| format_only / reference_design | cv-design, reference-template-analysis, QA; no new facts |
-| edit_selected / rewrite | cv-editor, evidence, QA; only approved scope |
-| update | multi-source-intake, incremental-profile-update, master-cv-management, evidence |
-| tailor | job-analysis, evidence-matching, cv-tailoring, fact-verification, ats-audit, QA |
-| translate | translation-localization, language, fact-verification, QA |
-| ats_audit / career_report / compare | relevant audit, evidence, report; no editing |
-| export | document-export, QA; use validated draft |
-| cover_letter | career-companions, evidence, language |
+| read_only / advisory / analyze | intake-advisory, resume-ingestion, cv-review |
+| create / rebuild | career-profile, cv-creator, fact-verification, cv-design, document-export, quality-assurance |
+| proofread | language-ar or language-en, fact-verification, quality-assurance |
+| format_only / reference_design | cv-design, reference-template-analysis, quality-assurance |
+| edit_selected / rewrite | cv-editor, fact-verification, quality-assurance |
+| update | multi-source-intake, incremental-profile-update, master-cv-management, evidence-conflict-resolution |
+| tailor | job-analysis, evidence-matching, cv-tailoring, fact-verification, ats-audit, quality-assurance |
+| translate | translation-localization, language-ar or language-en, fact-verification |
+| ats_audit / career_report / compare | ats-audit or cv-review, career-report, fact-verification |
+| export | document-export, quality-assurance |
+| cover_letter / portfolio / interview | career-companions, fact-verification, appropriate language |
 
-Activate only necessary modules. For certificates, local files, repo links or software lists load the corresponding specialist module. Missing capabilities never justify fabrication.
+Additional source routing: explicit local folder → local-folder-analysis; certificates → certificate-analysis; authorized GitHub link → github-repository-analysis; software/project documents → portfolio-project-analysis; software names → technical-skills-discovery; disputes → evidence-conflict-resolution.
+Language selection depends on actual output language, not the source language alone.
+Review-only never edits. Tailoring never mutates the master profile or CV. Missing capabilities never justify fabrication.
 
 ---
 
