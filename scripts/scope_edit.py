@@ -97,7 +97,13 @@ def apply(contract,original,approved,decision):
     if approved!=proposal(contract,original,approved["suffix"],approved["changes"]):raise ValueError("stale proposal")
     if decision.get("state")!="accepted" or decision.get("proposalHash")!=approved["proposalHash"] or decision.get("semanticReviewed") is not True:raise PermissionError("explicit exact approval and semantic review required")
     mode=approved["mode"];suffix=approved["suffix"];changes=approved["changes"]
-    if mode=="proofread" and any(ch.get("kind")!="spelling" for ch in changes):raise PermissionError("not a spelling-only change")
+    if mode=="proofread":
+        from scripts.presentation import checks
+        for ch in changes:
+            if ch.get("kind")!="spelling":raise PermissionError("not a spelling-only change")
+            if suffix!=".docx" or "paragraph" in ch:
+                risk=checks(ch["before"],ch["after"])
+                if not risk["numericParity"] or not risk["linksParity"] or risk["newRiskCategories"]:raise ValueError("spelling edit changes protected factual markers")
     if suffix!=".docx":
         if mode=="format_only":raise ValueError("plain-text style edit unsupported")
         out=_text_bytes(original,changes)

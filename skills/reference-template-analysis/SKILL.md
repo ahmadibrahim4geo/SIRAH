@@ -10,3 +10,5 @@ Inspect actual layout/style, separate content and metadata; no personal data in 
 
 ## Output and stop conditions
 Return actual source coverage, relevant claim IDs/locators, proposed or approved outputs, unresolved issues and PASS/PARTIAL/BLOCKED/NOT_RUN as applicable. No changes outside scope, no private data publication. If a required tool or confirmation is unavailable, stop that operation and give a truthful alternative.
+
+For local DOCX design-token analysis use ../../scripts/reference_style.py and ../../docs/REFERENCE_AND_INTERCHANGE.md. Treat font labels as source tokens and inspect the rendered reference before reuse.

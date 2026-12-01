@@ -27,3 +27,6 @@ Read docs/PRIVATE_TRANSFER_AND_COMPANIONS.md. Use explicit private pack/unpack o
 
 ## Role routing and reviewed wording
 Read docs/DIALOGUE_AND_WORDING.md. Use dialogue_router.route/questions after actual intake, including direct tailoring without irrelevant questions. Use presentation.proposal/apply/export_wording only for real semantic review and authorized presentation changes; numeric/URL and risk-word guards are not semantic verification. Do not forge approvals or use the temporary rendering view as facts.
+
+## Reference and interchange
+For authorized DOCX design references, use scripts.reference_style.analyze_reference; it returns observed tokens only, not career facts. JSON Resume intake via adapters.json_resume_adapter.ingest yields pending field locators and preserves unknown extension data privately. See docs/REFERENCE_AND_INTERCHANGE.md. No automatic reuse of private raw data.

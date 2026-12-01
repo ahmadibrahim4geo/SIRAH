@@ -29,7 +29,7 @@ def _safe_link(text,predicate):
     # Exact reviewed URL/contact only. No inferred link, credential, redirect or fetch.
     if any(ch.isspace() or ord(ch)<32 or ch in "\\<>" for ch in text):return None
     if predicate=="email":
-        return "mailto:"+text if re.fullmatch(r"[A-Za-z0-9.!#$%&'*+/=?^_~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,63}",text) else None
+        return "mailto:"+urllib.parse.quote(text,safe="@.+_-") if re.fullmatch(r"[A-Za-z0-9.!#$%&'*+/=?^_~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,63}",text) else None
     if predicate not in {"website","portfolio_url","linkedin_url","github_url"}:return None
     try:
         u=urllib.parse.urlsplit(text)
