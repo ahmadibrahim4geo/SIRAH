@@ -36,4 +36,11 @@ class BoundTests(unittest.TestCase):
             bad=copy.deepcopy(p);bad["claims"][0]["originalText"]="Expert"
             with self.assertRaises(ValueError):export_reviewed(self.c,bad,spec,self.sources,td,authorized=True,stem="bad")
             with self.assertRaises(PermissionError):export_reviewed({**self.c,"executionMode":"ADVISE_ONLY"},p,spec,self.sources,td,authorized=True,stem="bad")
+    def test_format_only_cannot_rebuild(self):
+        p=update_profile(self.c,self.p,[self.confirmed()],"v2")
+        spec={"baseProfileVersion":"v2","sections":[{"key":"skills","claimIds":["c1"]}]}
+        c=contract("format_only","layout",["cv"],execution="EXECUTE_LOCAL")
+        with tempfile.TemporaryDirectory() as td:
+            with self.assertRaises(PermissionError):export_reviewed(c,p,spec,self.sources,td,authorized=True)
+            self.assertEqual(list(Path(td).iterdir()),[])
 if __name__=="__main__":unittest.main()

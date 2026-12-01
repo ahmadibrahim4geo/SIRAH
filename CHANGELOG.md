@@ -15,3 +15,9 @@
 - Explicit package allowlist, standard agent-skill ZIP, six safe project installers, 52 deterministic cases passed.
 - Complete 85-case coverage matrix; live repository smoke workflow and tree revision correction.
 - Actual native host dialogue, visual review, schema validation, security audit and release remain pending.
+
+## Checkpoint 5
+- Source identity and exact quote binding, version-bound confirmation hash and strict export bridge; no silent legacy migration.
+- Six core data contracts strengthened; all 19 meta-schemas checked, 8 positive records and 3 negative records tested.
+- 57 deterministic tests verified; actual mixed-source synthetic journey and narrow-scope regression added, results pending.
+- Public direct network retry blocked; authorized connector read verified separately. No final release.

@@ -25,6 +25,7 @@ def validate_evidence(profile,ids,sources):
 
 def export_reviewed(c,profile,spec,sources,directory,*,authorized=False,**kwargs):
     require_operation(c,"export")
+    if c.get("mode") not in {"create","update","tailor"}:raise PermissionError("rebuild outside approved scope; use a scope-preserving edit workflow")
     if c["executionMode"]=="ADVISE_ONLY":raise PermissionError("execution capability not authorized")
     if not authorized:raise PermissionError("export consent required")
     ident=spec.get("identity",{})

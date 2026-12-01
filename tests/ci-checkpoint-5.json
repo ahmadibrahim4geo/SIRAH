@@ -1,0 +1,38 @@
+{
+  "synthetic": {
+    "commit": "4606318bb0c417da512eb6e39b78657c25f91b05",
+    "run": 46687065470,
+    "job": 142783840310,
+    "pythonPassed": 43,
+    "nodePassed": 14,
+    "conclusion": "success"
+  },
+  "schema": {
+    "commit": "832cf28e9dde54c6eaa42d635d54a4d068875b09",
+    "run": 46686881844,
+    "job": 142783182053,
+    "metaSchemas": 19,
+    "validRecords": 8,
+    "negativeCases": 3,
+    "status": "PASS"
+  },
+  "directRepo": {
+    "runs": [
+      46683377101,
+      46686290338
+    ],
+    "status": "BLOCKED"
+  },
+  "connectorRepo": {
+    "commit": "4606318bb0c417da512eb6e39b78657c25f91b05",
+    "metadata": "PASS",
+    "readme": "PASS",
+    "untruncatedTree": "PASS",
+    "files": 131
+  },
+  "nativeJourney": {
+    "run": 46687065349,
+    "status": "IN_PROGRESS_AT_INSPECTION"
+  },
+  "acceptancePlan": "PARTIAL"
+}

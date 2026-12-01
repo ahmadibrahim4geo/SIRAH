@@ -3,3 +3,5 @@ scripts/advisory_session.py implements scope and in-memory source/decision bindi
 
 ## Binding hardening
 Source hash version 2 includes source ID, type, locator and segments, preventing undetected source-type relabeling. New confirmations bind the exact fact, contract and base profile version. The strict export bridge scripts/evidence_export.py resolves every selected fact and quote against the authorized source ledger. Old segment-only hashes require explicit re-reading and review; they are not silently upgraded. Hashes detect accidental or untrusted-input changes, but are not signatures or proof of identity/semantic truth. The legacy low-level renderer remains for explicitly reviewed inputs and fixtures.
+
+The strict rebuild/export bridge is limited to create/update/tailor; formatting-only and other narrow edits must use scope-preserving edit workflows and cannot call it to rebuild the CV.
