@@ -1,0 +1,33 @@
+name: SIRAH synthetic validation
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Runtime versions
+        run: |
+          python --version
+          node --version
+      - name: Python synthetic fixtures
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Node deterministic checks
+        run: node --test tests/*.test.mjs
+      - name: Verify standalone rebuild
+        run: |
+          node scripts/build-standalone.mjs
+          git diff --exit-code -- packages/standalone
+      - name: Build private temporary source packages
+        run: |
+          d=$(mktemp -d)
+          python scripts/build_packages.py "$d" standalone
+          python scripts/build_packages.py "$d" full
+          (cd "$d" && sha256sum -c *.sha256)

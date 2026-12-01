@@ -23,7 +23,7 @@ def select(profile, selection):
     out=[]
     for i in selection:
         c=mapping.get(i,{})
-        if c.get("verificationStatus") not in ELIGIBLE or c.get("semanticReview") is not True:
+        if c.get("supersededBy") or c.get("verificationStatus") not in ELIGIBLE or c.get("semanticReview") is not True:
             raise ValueError("unreviewed claim")
         if not any(isinstance(x,str) and x.strip() for x in c.get("sourceIds",[])) or not any(isinstance(x,str) and x.strip() for x in c.get("locators",[])):
             raise ValueError("missing evidence reference")
