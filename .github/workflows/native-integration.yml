@@ -6,6 +6,7 @@ on:
       - 'scripts/**'
       - 'adapters/**'
       - 'tests/native_integration.py'
+      - 'tests/multisource_integration.py'
       - '.github/workflows/native-integration.yml'
   workflow_dispatch:
 permissions:
@@ -29,3 +30,6 @@ jobs:
           done
       - name: Run actual synthetic PDF and OCR integration
         run: /usr/bin/python3 -m tests.native_integration
+
+      - name: Execute actual multi-source synthetic journey
+        run: /usr/bin/python3 -m tests.multisource_integration
