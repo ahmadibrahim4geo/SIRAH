@@ -1,0 +1,67 @@
+"""Bounded, opt-in public GitHub metadata intake; no repository code execution.
+Network calls only to api.github.com. No tokens or private account scanning.
+"""
+import base64, json, re, urllib.request, urllib.error, urllib.parse
+MAX_RESPONSE = 2 * 1024 * 1024
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs):
+        return None
+def repo_slug(url):
+    u=urllib.parse.urlsplit(url)
+    if u.scheme!="https" or u.netloc!="github.com" or u.query or u.fragment:
+        raise ValueError("only explicit https://github.com/owner/repo URLs")
+    path=u.path.strip("/")
+    if path.endswith(".git"): path=path[:-4]
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}",path) or path.split("/")[1] in (".",".."):
+        raise ValueError("repository slug required")
+    return path
+def _get(path):
+    req=urllib.request.Request("https://api.github.com"+path,headers={"Accept":"application/vnd.github+json","User-Agent":"SIRAH-readonly"})
+    opener=urllib.request.build_opener(NoRedirect())
+    with opener.open(req,timeout=15) as f:
+        raw=f.read(MAX_RESPONSE+1)
+        if len(raw)>MAX_RESPONSE: raise ValueError("response too large")
+        return json.loads(raw)
+def summarize_snapshot(meta, commit, languages=None, releases=None, readme=None, tree=None):
+    sha=commit.get("sha")
+    if not isinstance(sha,str) or not re.fullmatch(r"[0-9a-f]{40}",sha): raise ValueError("commit SHA required")
+    return {"revision":sha,"repo":meta.get("full_name"),"fork":meta.get("fork"),
+        "archived":meta.get("archived"),"defaultBranch":meta.get("default_branch"),
+        "technologiesObserved":sorted((languages or {}).keys()),
+        "technologiesConfirmed":[],"attributionStatus":"needs_user_confirmation",
+        "readmeDeclared":readme,"releaseEvidence":[{"tag":r.get("tag_name"),"publishedAt":r.get("published_at"),"prerelease":r.get("prerelease")} for r in (releases or []) if not r.get("draft")],
+        "filePathsObserved":[v["path"] for v in (tree or {}).get("tree",[]) if v.get("type")=="blob"][:1000],
+        "testExecution":"NOT_RUN","verificationStatus":"extracted_pending",
+        "limitations":["repository statistics and releases are not pinned to the commit; README/tree requested at revision", "observations do not establish personal authorship, proficiency, actual feature execution or release quality"]}
+def inspect_public(url,*,authorized=False):
+    if not authorized: raise PermissionError("explicit GitHub access authorization required")
+    slug=repo_slug(url)
+    prefix="/repos/"+slug
+    meta=_get(prefix)
+    if meta.get("private"): raise ValueError("public repositories only")
+    branch=meta["default_branch"]
+    commit=_get(prefix+"/commits/"+urllib.parse.quote(branch,safe=""))
+    sha=commit["sha"]
+    if not re.fullmatch(r"[0-9a-f]{40}",sha): raise ValueError("invalid revision")
+    coverage={"metadata":"PASS","commit":"PASS"}
+    def optional(key,path):
+        try:
+            result=_get(path)
+            coverage[key]="PARTIAL" if key=="releases_first_page" or key=="tree" and result.get("truncated") else "PASS"
+            return result
+        except (OSError,ValueError,KeyError):
+            coverage[key]="BLOCKED"
+            return None
+    languages=optional("languages",prefix+"/languages")
+    releases=optional("releases_first_page",prefix+"/releases?per_page=30")
+    rm=optional("readme",prefix+"/readme?ref="+sha)
+    readme=None
+    if rm and rm.get("encoding")=="base64":
+        try: readme=base64.b64decode(rm["content"]).decode("utf-8")[:50000]
+        except (ValueError,KeyError,UnicodeError): coverage["readme"]="BLOCKED"
+    tree=optional("tree",prefix+"/git/trees/"+sha+"?recursive=1")
+    result=summarize_snapshot(meta,commit,languages,releases,readme,tree)
+    result["coverage"]=coverage
+    result["status"]="PARTIAL"
+    result["limitations"].append("one public repository, first release page only; source code contents and contributor history not read")
+    return result
