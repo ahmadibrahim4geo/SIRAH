@@ -1,0 +1,2 @@
+# Classic Professional Blue
+Reference only: centered identity and headline, restrained blue section headings, thin rules, white paper, compact but readable type, optional expertise grid. Font, size, margins, paper, section order and colors are configurable. ATS variant uses linear blocks, no essential data tables. Arabic mirrors direction and preserves mixed-script content. No personal reference content. The HTML prototype is not a visually approved replica.

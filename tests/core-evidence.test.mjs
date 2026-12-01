@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import {strict as a} from 'node:assert';
+import {validateProfile,selectClaims,makeVariant,matchMatrix,reviewDecision,planUpdate,applyAdditions,renderHtml,auditText} from '../scripts/career-core.mjs';
+const c={"claimId":"c1","subjectId":"person","predicate":"skill","value":"Mapping","originalText":"Used GIS for mapping","sourceIds":["s1"],"locators":["chat:1"],"verificationStatus":"user_confirmed","semanticReview":true};const p={"schemaVersion":"1.0","profileId":"synthetic","version":"v1","locale":"en","claims":[{"claimId":"c1","subjectId":"person","predicate":"skill","value":"Mapping","originalText":"Used GIS for mapping","sourceIds":["s1"],"locators":["chat:1"],"verificationStatus":"user_confirmed","semanticReview":true}]};const master={"version":"m1","profileVersion":"v1"};const j={"jobId":"j1","requirements":[{"id":"r1","text":"Mapping","priority":"required","sourceSpan":"line:1"}]};
+test('exact confirmed text',()=>a.equal(selectClaims(p,['c1'])[0].text,c.originalText));
+test('missing and pending claims rejected',()=>{a.throws(()=>selectClaims(p,['no']));a.throws(()=>selectClaims({...p,claims:[{...c,verificationStatus:'extracted_pending'}]},['c1']));});
+test('review and locator required',()=>{a.throws(()=>selectClaims({...p,claims:[{...c,semanticReview:false}]},['c1']));a.throws(()=>selectClaims({...p,claims:[{...c,locators:[]}]},['c1']));});
+test('variant immutability and version binding',()=>{const old=JSON.stringify(p);a.equal(makeVariant(p,master,j,['c1'],'v1').jobId,'j1');a.equal(JSON.stringify(p),old);a.throws(()=>makeVariant(p,{...master,profileVersion:'old'},j,['c1'],'v1'));});
+test('missing evidence is unknown',()=>{a.equal(matchMatrix(p,j).rows[0].matchStatus,'unknown');a.throws(()=>matchMatrix(p,j,[{requirementId:'r1',matchStatus:'matched',claimIds:[],explanation:'no evidence'}]));a.equal(matchMatrix(p,null).status,'NOT_APPLICABLE');});
+test('decision version mismatch',()=>a.equal(reviewDecision({proposalId:'p',version:'2',inputHash:'abc',scope:'edit'},{proposalId:'p',proposalVersion:'1',inputHash:'abc',scope:'edit',state:'accepted'}),false));
+test('duplicates and immutable update',()=>{a.equal(planUpdate(p,[{...c,claimId:'c2'}])[0].action,'DUPLICATE');const q=applyAdditions(p,[{...c,claimId:'c2',predicate:'course',value:'Course A',originalText:'Completed Course A'}],['c2'],'v2');a.equal(q.claims.length,2);a.equal(p.claims.length,1);a.throws(()=>validateProfile({...p,claims:[c,c]}));});
+test('RTL and escape',()=>{const h=renderHtml([{text:'<script>'}],'ar');a.ok(h.includes('dir="rtl"'));a.ok(h.includes('&lt;script&gt;'));a.ok(!h.includes('<script>'));});
+test('parser absence',()=>a.equal(auditText([{text:'abc'}],null,null).parseability.status,'NOT_RUN'));

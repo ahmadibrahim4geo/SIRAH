@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "review-decision",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "decisionId",
+    "proposalId",
+    "proposalVersion",
+    "inputHash",
+    "scope",
+    "state"
+  ],
+  "properties": {
+    "decisionId": {
+      "type": "string"
+    },
+    "proposalId": {
+      "type": "string"
+    },
+    "proposalVersion": {
+      "type": "string"
+    },
+    "inputHash": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "accepted",
+        "rejected",
+        "revised",
+        "deferred",
+        "delegated"
+      ]
+    },
+    "schemaVersion": {
+      "const": "1.0"
+    }
+  },
+  "additionalProperties": true
+}

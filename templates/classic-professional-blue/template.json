@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0",
+  "templateId": "CV-TPL-001",
+  "version": "0.1",
+  "direction": "auto",
+  "style": {
+    "headingColor": "#1F4E79",
+    "ruleColor": "#D9E2F3",
+    "background": "#FFFFFF",
+    "textColor": "#222222",
+    "headerAlignment": "center",
+    "sectionRules": true,
+    "optionalExpertiseGrid": true,
+    "fontSize": "configurable",
+    "paper": "configurable",
+    "margins": "configurable"
+  },
+  "variants": [
+    "classic",
+    "ats",
+    "extended"
+  ],
+  "status": "design-spec; native rendering not tested"
+}

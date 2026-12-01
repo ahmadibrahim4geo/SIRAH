@@ -1,0 +1,74 @@
+{
+  "environment": "V8 isolate; same function bodies emitted as module",
+  "tests": [
+    {
+      "name": "confirmed exact selection",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown claim rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "pending claim rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "semantic review required",
+      "status": "PASS"
+    },
+    {
+      "name": "locator required",
+      "status": "PASS"
+    },
+    {
+      "name": "variant isolation",
+      "status": "PASS"
+    },
+    {
+      "name": "stale master rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "unmatched requirement unknown",
+      "status": "PASS"
+    },
+    {
+      "name": "match without claim rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "no JD no match",
+      "status": "PASS"
+    },
+    {
+      "name": "stale decision rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "duplicate not added",
+      "status": "PASS"
+    },
+    {
+      "name": "incremental copy",
+      "status": "PASS"
+    },
+    {
+      "name": "HTML escape and RTL",
+      "status": "PASS"
+    },
+    {
+      "name": "no parser not run",
+      "status": "PASS"
+    },
+    {
+      "name": "duplicate claim ID rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "multiple job isolation",
+      "status": "PASS"
+    }
+  ],
+  "scope": "focused deterministic checks only; full plan T01–T85 NOT_RUN"
+}

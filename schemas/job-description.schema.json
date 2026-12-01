@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "job-description",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "jobId",
+    "originalText",
+    "requirements"
+  ],
+  "properties": {
+    "jobId": {
+      "type": "string"
+    },
+    "originalText": {
+      "type": "string"
+    },
+    "requirements": {
+      "type": "array"
+    },
+    "schemaVersion": {
+      "const": "1.0"
+    }
+  },
+  "additionalProperties": true
+}

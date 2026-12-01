@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "career-profile",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "profileId",
+    "version",
+    "locale",
+    "claims"
+  ],
+  "properties": {
+    "profileId": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "locale": {
+      "type": "string"
+    },
+    "claims": {
+      "type": "array"
+    },
+    "schemaVersion": {
+      "const": "1.0"
+    }
+  },
+  "additionalProperties": true
+}

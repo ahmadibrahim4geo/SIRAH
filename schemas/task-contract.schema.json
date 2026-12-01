@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "task-contract",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "taskId",
+    "mode",
+    "allowedOperations",
+    "forbiddenOperations",
+    "sourceIds",
+    "outputLocale",
+    "executionMode"
+  ],
+  "properties": {
+    "taskId": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    },
+    "allowedOperations": {
+      "type": "array"
+    },
+    "forbiddenOperations": {
+      "type": "array"
+    },
+    "sourceIds": {
+      "type": "array"
+    },
+    "outputLocale": {
+      "type": "string"
+    },
+    "executionMode": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "1.0"
+    }
+  },
+  "additionalProperties": true
+}

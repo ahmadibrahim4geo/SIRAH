@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "advisory-session",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "sessionId",
+    "taskId",
+    "inputVersions",
+    "questions",
+    "decisions",
+    "persistenceConsent"
+  ],
+  "properties": {
+    "sessionId": {
+      "type": "string"
+    },
+    "taskId": {
+      "type": "string"
+    },
+    "inputVersions": {
+      "type": "object"
+    },
+    "questions": {
+      "type": "array"
+    },
+    "decisions": {
+      "type": "array"
+    },
+    "persistenceConsent": {
+      "type": "boolean"
+    },
+    "schemaVersion": {
+      "const": "1.0"
+    }
+  },
+  "additionalProperties": true
+}

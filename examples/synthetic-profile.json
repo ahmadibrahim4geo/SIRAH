@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "profileId": "synthetic",
+  "version": "v1",
+  "locale": "en",
+  "claims": [
+    {
+      "claimId": "c1",
+      "subjectId": "person",
+      "predicate": "skill",
+      "value": "Mapping",
+      "originalText": "Used GIS for mapping",
+      "sourceIds": [
+        "s1"
+      ],
+      "locators": [
+        "chat:1"
+      ],
+      "verificationStatus": "user_confirmed",
+      "semanticReview": true
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "certificate",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "titleOriginal",
+    "issuer",
+    "holderMatch",
+    "credentialType",
+    "claimIds",
+    "sourceIds",
+    "authenticityStatus"
+  ],
+  "properties": {
+    "titleOriginal": {
+      "type": "string"
+    },
+    "issuer": {
+      "type": "string"
+    },
+    "holderMatch": {
+      "type": "string"
+    },
+    "credentialType": {
+      "type": "string"
+    },
+    "claimIds": {
+      "type": "array"
+    },
+    "sourceIds": {
+      "type": "array"
+    },
+    "authenticityStatus": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "1.0"
+    }
+  },
+  "additionalProperties": true
+}

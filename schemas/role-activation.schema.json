@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "role-activation",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "roleId",
+    "taskId",
+    "activationReason",
+    "permittedSources",
+    "status"
+  ],
+  "properties": {
+    "roleId": {
+      "type": "string"
+    },
+    "taskId": {
+      "type": "string"
+    },
+    "activationReason": {
+      "type": "string"
+    },
+    "permittedSources": {
+      "type": "array"
+    },
+    "status": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "1.0"
+    }
+  },
+  "additionalProperties": true
+}

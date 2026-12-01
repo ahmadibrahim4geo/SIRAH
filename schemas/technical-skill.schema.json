@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "technical-skill",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "skillId",
+    "originalName",
+    "useContext",
+    "claimIds"
+  ],
+  "properties": {
+    "skillId": {
+      "type": "string"
+    },
+    "originalName": {
+      "type": "string"
+    },
+    "useContext": {
+      "type": "string"
+    },
+    "claimIds": {
+      "type": "array"
+    },
+    "schemaVersion": {
+      "const": "1.0"
+    }
+  },
+  "additionalProperties": true
+}

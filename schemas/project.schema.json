@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "project",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "projectId",
+    "title",
+    "status",
+    "roleClaimIds",
+    "technologiesObserved",
+    "technologiesConfirmed",
+    "attributionStatus"
+  ],
+  "properties": {
+    "projectId": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "roleClaimIds": {
+      "type": "array"
+    },
+    "technologiesObserved": {
+      "type": "array"
+    },
+    "technologiesConfirmed": {
+      "type": "array"
+    },
+    "attributionStatus": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "1.0"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "profile-update",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "updateId",
+    "fromVersion",
+    "candidateClaims",
+    "decisions",
+    "approvedChanges"
+  ],
+  "properties": {
+    "updateId": {
+      "type": "string"
+    },
+    "fromVersion": {
+      "type": "string"
+    },
+    "candidateClaims": {
+      "type": "array"
+    },
+    "decisions": {
+      "type": "array"
+    },
+    "approvedChanges": {
+      "type": "array"
+    },
+    "schemaVersion": {
+      "const": "1.0"
+    }
+  },
+  "additionalProperties": true
+}

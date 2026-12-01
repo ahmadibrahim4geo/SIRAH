@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0",
+  "templateId": "ats-minimal",
+  "version": "0.1",
+  "direction": "auto",
+  "style": {
+    "columns": 1,
+    "headingColor": "#222222",
+    "tables": false,
+    "icons": false,
+    "hiddenText": false
+  }
+}

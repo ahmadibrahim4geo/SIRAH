@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "audit-report",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "runId",
+    "checks",
+    "limitations"
+  ],
+  "properties": {
+    "runId": {
+      "type": "string"
+    },
+    "checks": {
+      "type": "array"
+    },
+    "limitations": {
+      "type": "array"
+    },
+    "schemaVersion": {
+      "const": "1.0"
+    }
+  },
+  "additionalProperties": true
+}

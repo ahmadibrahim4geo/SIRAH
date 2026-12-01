@@ -1,0 +1,176 @@
+[
+  {
+    "id": "intake-advisory",
+    "path": "skills/intake-advisory/SKILL.md",
+    "description": "Discuss a CV or professional background before editing",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "multi-source-intake",
+    "path": "skills/multi-source-intake/SKILL.md",
+    "description": "Collect authorized chat, uploads, documents, spreadsheet and repository sources",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "local-folder-analysis",
+    "path": "skills/local-folder-analysis/SKILL.md",
+    "description": "Inspect an explicitly authorized local folder",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "certificate-analysis",
+    "path": "skills/certificate-analysis/SKILL.md",
+    "description": "Extract and classify certificates and credentials",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "github-repository-analysis",
+    "path": "skills/github-repository-analysis/SKILL.md",
+    "description": "Inspect authorized repositories and software portfolios",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "portfolio-project-analysis",
+    "path": "skills/portfolio-project-analysis/SKILL.md",
+    "description": "Analyze projects, research contributions and deliverables",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "technical-skills-discovery",
+    "path": "skills/technical-skills-discovery/SKILL.md",
+    "description": "Discover actual software and skills use",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "evidence-conflict-resolution",
+    "path": "skills/evidence-conflict-resolution/SKILL.md",
+    "description": "Resolve duplicate and conflicting career facts",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "master-cv-management",
+    "path": "skills/master-cv-management/SKILL.md",
+    "description": "Manage general CV distinct from private profile",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "incremental-profile-update",
+    "path": "skills/incremental-profile-update/SKILL.md",
+    "description": "Update from new certificates, projects, skills or roles",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "career-profile",
+    "path": "skills/career-profile/SKILL.md",
+    "description": "Build private structured professional profile",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "resume-ingestion",
+    "path": "skills/resume-ingestion/SKILL.md",
+    "description": "Read and understand existing CV",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "cv-creator",
+    "path": "skills/cv-creator/SKILL.md",
+    "description": "Create master CV from supported facts",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "cv-editor",
+    "path": "skills/cv-editor/SKILL.md",
+    "description": "Edit an existing CV in the requested scope",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "cv-review",
+    "path": "skills/cv-review/SKILL.md",
+    "description": "Review structure, consistency and clarity without edit",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "job-analysis",
+    "path": "skills/job-analysis/SKILL.md",
+    "description": "Extract requirements from an authorized JD",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "evidence-matching",
+    "path": "skills/evidence-matching/SKILL.md",
+    "description": "Map each requirement to career evidence",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "cv-tailoring",
+    "path": "skills/cv-tailoring/SKILL.md",
+    "description": "Create independent job-specific CVs",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "ats-audit",
+    "path": "skills/ats-audit/SKILL.md",
+    "description": "Check internal parseability, job match and readability",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "fact-verification",
+    "path": "skills/fact-verification/SKILL.md",
+    "description": "Gate claims and scope before delivery",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "language-ar",
+    "path": "skills/language-ar/SKILL.md",
+    "description": "Review professional Arabic",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "language-en",
+    "path": "skills/language-en/SKILL.md",
+    "description": "Review professional English",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "translation-localization",
+    "path": "skills/translation-localization/SKILL.md",
+    "description": "Translate CV and adapt regional formatting",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "reference-template-analysis",
+    "path": "skills/reference-template-analysis/SKILL.md",
+    "description": "Extract visual design only from a reference CV",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "cv-design",
+    "path": "skills/cv-design/SKILL.md",
+    "description": "Choose adaptable professional templates",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "document-export",
+    "path": "skills/document-export/SKILL.md",
+    "description": "Export requested artifacts and recheck them",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "career-report",
+    "path": "skills/career-report/SKILL.md",
+    "description": "Deliver neutral professional review or gap report",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "quality-assurance",
+    "path": "skills/quality-assurance/SKILL.md",
+    "description": "Validate actual outputs before acceptance",
+    "status": "authored-not-host-tested"
+  },
+  {
+    "id": "career-companions",
+    "path": "skills/career-companions/SKILL.md",
+    "description": "Draft cover letters, portfolios or interview preparation",
+    "status": "authored-not-host-tested"
+  }
+]
