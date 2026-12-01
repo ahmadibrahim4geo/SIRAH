@@ -11,10 +11,18 @@
   ],
   "properties": {
     "requirementId": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "claimIds": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
     },
     "matchStatus": {
       "type": "string",
@@ -24,14 +32,75 @@
         "unknown",
         "not_met",
         "not_applicable"
-      ]
+      ],
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "explanation": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "schemaVersion": {
       "const": "1.0"
+    },
+    "explicitNegative": {
+      "type": "boolean"
     }
   },
-  "additionalProperties": true
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "matchStatus": {
+            "enum": [
+              "matched",
+              "partial",
+              "not_met"
+            ]
+          }
+        },
+        "required": [
+          "matchStatus"
+        ]
+      },
+      "then": {
+        "properties": {
+          "claimIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "matchStatus": {
+            "const": "not_met"
+          }
+        },
+        "required": [
+          "matchStatus"
+        ]
+      },
+      "then": {
+        "required": [
+          "explicitNegative"
+        ],
+        "properties": {
+          "explicitNegative": {
+            "const": true
+          }
+        }
+      }
+    }
+  ]
 }

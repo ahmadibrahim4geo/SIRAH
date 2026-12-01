@@ -12,22 +12,94 @@
   ],
   "properties": {
     "variantId": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "baseProfileVersion": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "baseMasterCvVersion": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "jobId": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "entries": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "claimId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "claimIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "claimId"
+            ]
+          },
+          {
+            "required": [
+              "claimIds"
+            ]
+          }
+        ]
+      }
     },
     "schemaVersion": {
       "const": "1.0"
+    },
+    "sectionOrder": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
+    },
+    "locale": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "templateId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "templateVersion": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     }
   },
   "additionalProperties": true

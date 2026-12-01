@@ -13,25 +13,133 @@
   ],
   "properties": {
     "sessionId": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "taskId": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "inputVersions": {
       "type": "object"
     },
     "questions": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "question"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "state": {
+            "enum": [
+              "unknown",
+              "conflicting",
+              "answered",
+              "deferred",
+              "skipped"
+            ]
+          }
+        }
+      }
     },
     "decisions": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "schemaVersion",
+          "decisionId",
+          "proposalId",
+          "proposalVersion",
+          "inputHash",
+          "scope",
+          "state"
+        ],
+        "properties": {
+          "decisionId": {
+            "type": "string"
+          },
+          "proposalId": {
+            "type": "string"
+          },
+          "proposalVersion": {
+            "type": "string"
+          },
+          "inputHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "accepted",
+              "rejected",
+              "revised",
+              "deferred",
+              "delegated"
+            ]
+          },
+          "schemaVersion": {
+            "const": "1.0"
+          },
+          "factConfirmed": {
+            "type": "boolean"
+          },
+          "semanticReviewed": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      }
     },
     "persistenceConsent": {
       "type": "boolean"
     },
     "schemaVersion": {
       "const": "1.0"
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "answer"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "answer": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "openIssues": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
     }
   },
   "additionalProperties": true

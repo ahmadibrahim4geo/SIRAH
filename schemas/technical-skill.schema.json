@@ -11,19 +11,50 @@
   ],
   "properties": {
     "skillId": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "originalName": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "useContext": {
-      "type": "string"
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "claimIds": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
     },
     "schemaVersion": {
       "const": "1.0"
+    },
+    "proficiencySelfReported": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "independentlyVerifiedLevel": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "normalizedName": {
+      "type": [
+        "string",
+        "null"
+      ]
     }
   },
   "additionalProperties": true

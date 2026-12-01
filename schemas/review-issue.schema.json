@@ -12,7 +12,9 @@
   ],
   "properties": {
     "issueId": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "original": {
       "type": "string"
@@ -21,13 +23,46 @@
       "type": "string"
     },
     "reason": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "claimIds": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
     },
     "schemaVersion": {
       "const": "1.0"
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "severity": {
+      "enum": [
+        "info",
+        "minor",
+        "major",
+        "critical"
+      ]
+    },
+    "location": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "semanticEffect": {
+      "enum": [
+        "none",
+        "requires_review",
+        "fact_change"
+      ]
     }
   },
   "additionalProperties": true

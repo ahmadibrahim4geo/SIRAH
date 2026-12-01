@@ -26,5 +26,26 @@ def run():
     checks={"task-contract":c,"source-record":source,"claim-record":fact,"review-decision":d,"career-profile":profile,"master-cv":master,"resume-variant":variant}
     for kind,r in checks.items():
         result=validate_record(kind,r);assert result["status"]=="PASS",(kind,result)
-    print("SCHEMA_RESULTS="+json.dumps({"metaSchemas":len(schemas),"validRecords":len(checks)+1,"negativeCases":3,"status":"PASS"}))
+    base={"schemaVersion":"1.0"}
+    more={
+        "advisory-session":{**base,"sessionId":"s","taskId":"t","inputVersions":{"profile":"v1"},"questions":[{"key":"role","question":"What was your role?"}],"decisions":[d],"persistenceConsent":False},
+        "audit-report":{**base,"runId":"run","checks":[{"id":"scope","status":"PASS"}],"limitations":["synthetic only"]},
+        "certificate":{**base,"titleOriginal":"Course A","issuer":"Synthetic Issuer","holderMatch":"unknown","credentialType":"completion","claimIds":[],"sourceIds":["chat"],"authenticityStatus":"not_verified"},
+        "job-description":{**base,"jobId":"j","originalText":"QGIS required","requirements":[{"id":"r","text":"QGIS required","priority":"required","sourceSpan":"1","reviewStatus":"reviewed"}]},
+        "match-record":{**base,"requirementId":"r","claimIds":[],"matchStatus":"unknown","explanation":"No reviewed evidence"},
+        "profile-update":{**base,"updateId":"u","fromVersion":"v1","candidateClaims":[f],"decisions":[d],"approvedChanges":[{"claimId":"c1","action":"ADD"}]},
+        "project":{**base,"projectId":"p","title":"Prototype","status":"prototype","roleClaimIds":[],"technologiesObserved":["Python"],"technologiesConfirmed":[],"attributionStatus":"needs_user_confirmation"},
+        "review-issue":{**base,"issueId":"i","original":"Example","proposed":"Example","reason":"No change","claimIds":[]},
+        "role-activation":{**base,"roleId":"hr-lens","taskId":"t","activationReason":"review","permittedSources":["chat"],"status":"PASS"},
+        "source-inventory":{**base,"sourceId":"chat","type":"chat","locator":"turn:1","readStatus":"READ","coverage":"synthetic"},
+        "technical-skill":{**base,"skillId":"skill","originalName":"QGIS","useContext":None,"claimIds":[]},
+        "template-spec":{**base,"templateId":"classic","version":"1","style":{"headingColor":"1F4E79"},"direction":"auto"},
+    }
+    all_records={**checks,**more}
+    assert len(all_records)==19
+    for kind,r in all_records.items():
+        assert validate_record(kind,r)["status"]=="PASS",kind
+        broken=copy.deepcopy(r);broken.pop("schemaVersion")
+        assert validate_record(kind,broken)["status"]=="FAIL",kind
+    print("SCHEMA_RESULTS="+json.dumps({"metaSchemas":len(schemas),"validRecords":len(all_records)+1,"negativeCases":len(all_records)+3,"status":"PASS"}))
 if __name__=="__main__":run()

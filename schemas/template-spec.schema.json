@@ -11,19 +11,42 @@
   ],
   "properties": {
     "templateId": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "version": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "style": {
       "type": "object"
     },
     "direction": {
-      "type": "string"
+      "enum": [
+        "auto",
+        "rtl",
+        "ltr"
+      ]
     },
     "schemaVersion": {
       "const": "1.0"
+    },
+    "pageSize": {
+      "enum": [
+        "A4",
+        "Letter"
+      ]
+    },
+    "sectionOrder": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
     }
   },
   "additionalProperties": true

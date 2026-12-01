@@ -14,28 +14,92 @@
   ],
   "properties": {
     "projectId": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "title": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "status": {
-      "type": "string"
+      "enum": [
+        "unknown",
+        "concept",
+        "planned",
+        "prototype",
+        "in_development",
+        "preview",
+        "beta",
+        "released",
+        "maintained",
+        "archived"
+      ]
     },
     "roleClaimIds": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
     },
     "technologiesObserved": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
     },
     "technologiesConfirmed": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
     },
     "attributionStatus": {
-      "type": "string"
+      "enum": [
+        "unknown",
+        "needs_user_confirmation",
+        "user_confirmed",
+        "reviewed"
+      ]
     },
     "schemaVersion": {
       "const": "1.0"
+    },
+    "actualDeliverables": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "repoUrl": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "releaseEvidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
     }
   },
   "additionalProperties": true

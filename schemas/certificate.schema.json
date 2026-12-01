@@ -14,28 +14,113 @@
   ],
   "properties": {
     "titleOriginal": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "issuer": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "holderMatch": {
-      "type": "string"
+      "enum": [
+        "unknown",
+        "exact_text_match",
+        "needs_review",
+        "user_confirmed"
+      ]
     },
     "credentialType": {
-      "type": "string"
+      "enum": [
+        "unknown",
+        "completion",
+        "attendance",
+        "exam_pass",
+        "professional_certification",
+        "license",
+        "academic_degree",
+        "training",
+        "membership"
+      ]
     },
     "claimIds": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
     },
     "sourceIds": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
     },
     "authenticityStatus": {
-      "type": "string"
+      "enum": [
+        "not_verified",
+        "verification_available",
+        "independently_verified",
+        "unknown",
+        "conflicting"
+      ]
     },
     "schemaVersion": {
       "const": "1.0"
+    },
+    "issueDate": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "completionDate": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "validityStart": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "validityEnd": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "expiryDate": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "duration": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "credentialId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "verificationUrl": {
+      "type": [
+        "string",
+        "null"
+      ]
     }
   },
   "additionalProperties": true

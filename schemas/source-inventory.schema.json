@@ -12,22 +12,49 @@
   ],
   "properties": {
     "sourceId": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "type": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "locator": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "readStatus": {
-      "type": "string"
+      "enum": [
+        "READ",
+        "PASS",
+        "PARTIAL",
+        "BLOCKED",
+        "SKIP",
+        "NOT_RUN",
+        "NOT_APPLICABLE"
+      ]
     },
     "coverage": {
       "type": "string"
     },
     "schemaVersion": {
       "const": "1.0"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "size": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "skippedReason": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
     }
   },
   "additionalProperties": true
