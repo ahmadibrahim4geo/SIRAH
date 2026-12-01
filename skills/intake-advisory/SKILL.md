@@ -10,3 +10,5 @@ Read accessible inputs, summarize actual facts with locators, ask targeted quest
 
 ## Output and stop conditions
 Return actual source coverage, relevant claim IDs/locators, proposed or approved outputs, unresolved issues and PASS/PARTIAL/BLOCKED/NOT_RUN as applicable. No changes outside scope, no private data publication. If a required tool or confirmation is unavailable, stop that operation and give a truthful alternative.
+
+Use ../../docs/DIALOGUE_AND_WORDING.md for capability-aware dialogue and source-bound wording with semantic review; no automatic factual promotion.

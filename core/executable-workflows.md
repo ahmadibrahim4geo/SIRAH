@@ -24,3 +24,6 @@ Use scripts.job_review.review_job and matrix with exact authorized JD quotations
 
 ## Private transfer and companion work
 Read docs/PRIVATE_TRANSFER_AND_COMPANIONS.md. Use explicit private pack/unpack only when requested; never claim encryption or actual host import. For companion requests start from reviewed exact claim outlines and apply the language/integrity review before producing prose. No automatic publication or sending.
+
+## Role routing and reviewed wording
+Read docs/DIALOGUE_AND_WORDING.md. Use dialogue_router.route/questions after actual intake, including direct tailoring without irrelevant questions. Use presentation.proposal/apply/export_wording only for real semantic review and authorized presentation changes; numeric/URL and risk-word guards are not semantic verification. Do not forge approvals or use the temporary rendering view as facts.
