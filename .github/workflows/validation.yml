@@ -21,6 +21,8 @@ jobs:
           node --version
       - name: Python synthetic fixtures
         run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Execute plan-linked acceptance fixtures
+        run: python -m tests.acceptance_scenarios
       - name: Node deterministic checks
         run: node --test tests/*.test.mjs
       - name: Verify standalone rebuild

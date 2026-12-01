@@ -4,6 +4,7 @@ No source CV, contact data, or private metadata in template files.
 """
 from pathlib import Path
 import html,io,json,re,zipfile,urllib.parse
+from scripts.safe_markdown import literal
 import xml.etree.ElementTree as ET
 from scripts.document_export import select,_write_new,_rtl
 W="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
@@ -204,8 +205,8 @@ def export_structured(profile,spec,directory,*,authorized=False,stem="resume-v1"
     if len(set(formats))!=len(formats) or set(formats)-{"docx","html","txt","md","json","pdf"}:raise ValueError("unsupported format")
     v=layout(profile,spec);document=docx(v);checks=verify_docx(document,v)
     txt="\n\n".join(_all_texts(v))+"\n"
-    md="\n".join(["# "+_header_texts(v)[0],*_header_texts(v)[1:],*[e["text"] for e in v["contacts"]]])+"\n"
-    for g in v["sections"]:md+="\n## "+g["label"]+"\n\n"+"\n\n".join(x["text"] for x in g["entries"])+"\n"
+    md="\n".join(["# "+literal(_header_texts(v)[0]),*[literal(t) for t in _header_texts(v)[1:]],*[literal(e["text"]) for e in v["contacts"]]])+"\n"
+    for g in v["sections"]:md+="\n## "+g["label"]+"\n\n"+"\n\n".join(literal(x["text"]) for x in g["entries"])+"\n"
     # JSON is selected content only, not evidence locators or the private master profile.
     public={"locale":v["locale"],"header":_header_texts(v),"contacts":[e["text"] for e in v["contacts"]],"sections":[{"key":g["key"],"heading":g["label"],"entries":[x["text"] for x in g["entries"]]} for g in v["sections"]]}
     data={"docx":document,"html":html_doc(v),"txt":txt.encode(),"md":md.encode(),"json":json.dumps(public,ensure_ascii=False,indent=2).encode()}

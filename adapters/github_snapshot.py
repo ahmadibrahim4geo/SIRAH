@@ -81,3 +81,22 @@ def inspect_public(url,*,authorized=False,read_token=None):
     result["status"]="PARTIAL"
     result["limitations"].append("one public repository, first release page only; source code contents and contributor history not read")
     return result
+
+
+def inspect_many(urls,*,authorized=False,read_token=None):
+    """Explicit bounded list, per-repository coverage, no automatic account crawl."""
+    if not authorized:raise PermissionError("explicit repository list authorization required")
+    if not isinstance(urls,list) or not 1<=len(urls)<=20:raise ValueError("1–20 explicit repository URLs required")
+    out=[];seen=set()
+    for url in urls:
+        try:slug=repo_slug(url)
+        except (TypeError,ValueError):
+            out.append({"status":"BLOCKED","reason":"unsupported URL"});continue
+        if slug.casefold() in seen:
+            out.append({"repository":slug,"status":"SKIP","reason":"duplicate explicit URL"});continue
+        seen.add(slug.casefold())
+        try:
+            out.append({"repository":slug,"snapshot":inspect_public(url,authorized=True,read_token=read_token),"status":"PARTIAL"})
+        except (OSError,ValueError,KeyError) as e:
+            out.append({"repository":slug,"status":"BLOCKED","reason":type(e).__name__,"httpStatus":getattr(e,"code",None)})
+    return {"status":"PARTIAL","records":out,"limitations":["each repository has bounded independent coverage; no account crawling, no access bypass, first release page only"]}

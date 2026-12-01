@@ -222,3 +222,13 @@ def inventory(root, *, authorized=False, recursive=False, max_entries=250, max_t
     limitations = ["read-only extraction; user attribution and semantic verification pending", "not a hostile-file sandbox; OS-level isolation required for hostile sources"]
     if truncated: limitations.append("entry limit reached; incomplete inventory")
     return {"status":"PARTIAL" if truncated or any(r["status"] in {"BLOCKED","PARTIAL","SKIP"} for r in records) else "PASS","records":records,"limitations":limitations}
+
+
+def duplicate_inventory(records):
+    """Exact-byte duplicates only; never delete sources or merge career facts."""
+    groups={}
+    for r in records:
+        h=r.get("sha256")
+        if isinstance(h,str) and re.fullmatch(r"[a-f0-9]{64}",h):
+            groups.setdefault(h,[]).append(r["locator"])
+    return [{"sha256":h,"locators":locs,"action":"DUPLICATE_BYTES_REVIEW"} for h,locs in groups.items() if len(locs)>1]

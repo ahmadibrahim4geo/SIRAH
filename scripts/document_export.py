@@ -6,6 +6,7 @@ from pathlib import Path
 import html, io, json, os, re, shutil, subprocess, tempfile, zipfile
 import xml.etree.ElementTree as ET
 from adapters.local_sources import parse_bytes
+from scripts.safe_markdown import literal
 
 ELIGIBLE={"user_confirmed","document_verified","derived"}
 W="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
@@ -102,7 +103,7 @@ def export(profile,selection,directory,*,authorized=False,stem="resume-v1",local
         extracted.append("".join((n.text or "") if n.tag==ns+"t" else "\n" if n.tag==ns+"br" else "\t" if n.tag==ns+"tab" else "" for n in p.iter()))
     expected=[_label(locale)]+[e["text"].replace("\r\n","\n").replace("\r","\n") for e in entries]
     if extracted!=expected: raise ValueError("DOCX content roundtrip failed")
-    blobs={"docx":docx,"html":make_html(entries,locale,style),"txt":text.encode(),"md":("# "+text).encode(),"json":json.dumps({"schemaVersion":"1.0","locale":locale,"entries":[{"text":e["text"]} for e in entries]},ensure_ascii=False,indent=2).encode()}
+    blobs={"docx":docx,"html":make_html(entries,locale,style),"txt":text.encode(),"md":("# "+literal(text)).encode(),"json":json.dumps({"schemaVersion":"1.0","locale":locale,"entries":[{"text":e["text"]} for e in entries]},ensure_ascii=False,indent=2).encode()}
     report={"files":[],"checks":{"claimSelection":"PASS","docxXmlRoundtrip":"PASS","nativeVisualReview":"NOT_RUN","pdf":"NOT_APPLICABLE","commercialATS":"NOT_RUN"},"limitations":["linear prototype: section layouts, actual hyperlinks, multi-column design, Word rendering and font availability not validated; no automatic semantic claim verification"]}
     if "pdf" in formats:
         from scripts.pdf_conversion import convert_generated_docx

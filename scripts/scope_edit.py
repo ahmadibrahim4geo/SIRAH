@@ -120,7 +120,7 @@ def apply(contract,original,approved,decision):
             for n,body in parts.items():z.writestr(n,body)
         out=outio.getvalue()
         if _docx_parts(out)!=parts:raise ValueError("package roundtrip mismatch")
-    return out,{"status":"PARTIAL","originalHash":sha(original),"outputHash":sha(out),"approvedChanges":len(changes),"scopeCheck":"PASS","nativeVisualReview":"NOT_RUN","limitations":["exact byte/part scope checks; caller must review factual meaning and actual rendering"]}
+    return out,{"status":"PARTIAL","originalHash":sha(original),"outputHash":sha(out),"approvedChanges":len(changes),"privateDiff":changes,"scopeCheck":"PASS","nativeVisualReview":"NOT_RUN","limitations":["exact byte/part scope checks; caller must review factual meaning and actual rendering"]}
 def edit_file(contract,root,relative_path,approved,decision,outdir,*,authorized=False,output_name):
     if not authorized or contract.get("executionMode") not in {"EXECUTE_LOCAL","HYBRID"}:raise PermissionError("local edit not authorized")
     root=Path(root).resolve(strict=True);rel=Path(relative_path)

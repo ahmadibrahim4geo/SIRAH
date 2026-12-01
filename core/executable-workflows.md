@@ -33,3 +33,6 @@ For authorized DOCX design references, use scripts.reference_style.analyze_refer
 
 ## Incremental records
 For explicit date precision, sensitivity, record identity, diff and correction in the Python ledger, read docs/PROFILE_UPDATE.md. Use compare_updates before update_profile; correct_profile is a separate explicit confirmed correction. Company research is contextual and must not be used as candidate fact evidence.
+
+## Final validation
+Use scripts.lint_skill and docs/FINAL_VALIDATION_GUIDE.md. Exact duplicate file hashes are review indicators only; use inspect_many for an explicitly authorized list of repositories, never account crawling. The host evaluation pack is unexecuted; no claim of complete T01–T85 acceptance from unit tests.
