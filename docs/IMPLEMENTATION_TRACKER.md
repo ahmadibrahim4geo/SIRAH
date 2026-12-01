@@ -10,7 +10,7 @@ Evidence: [CI run 46678404019](https://github.com/ahmadibrahim4geo/SIRAH/actions
 | PH-05 | PARTIAL | explicit heading JD candidate extraction, reviewed matches and isolated variants; semantic and multi-job user journey pending |
 | PH-06 | PARTIAL | exact claim guard, ordered presence, DOCX XML roundtrip; actual ATS parsers/semantic checks pending |
 | PH-07 | PARTIAL | Arabic/English guidance, RTL/LTR output and mixed-script fixture; native visual/translation eval pending |
-| PH-08 | PARTIAL | two template specs, linear export; reference-style layout engine and visual QA pending |
+| PH-08 | PARTIAL | structured Classic/ATS DOCX and HTML template engine, configurable typography, RTL and section layout; new fixture tests pending CI and native visual QA NOT_RUN |
 | PH-09 | PARTIAL | actual DOCX/HTML/TXT/MD/JSON synthetic generation tested, optional PDF conversion path not run |
 | PH-10 | PARTIAL | companion guidance, not integrated evaluation |
 | PH-11 | PARTIAL | scoped reads, privacy, XML/archive guards, escaping and no overwrite fixture tests; security audit not complete |

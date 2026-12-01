@@ -25,7 +25,7 @@
 | Data models | 19 initial JSON schemas |
 | Career profile and variants | Evidence-linked exact selection, versioned additions and confirmed correction |
 | Job requirements | Explicit heading/bullet candidate extraction, reviewed matching and unknown gaps |
-| Templates | Classic Professional Blue and ATS-minimal specs; basic HTML prototype |
+| Templates | Classic Professional Blue and ATS-minimal structured DOCX/HTML prototypes; configurable sections and optional expertise grid |
 | Intake | Bounded TXT/MD/CSV/basic DOCX/raw XLSX; credential candidates; optional PDF/OCR and public GitHub metadata paths |
 | Document export | Linear DOCX/HTML/TXT/MD/JSON, structural checks; optional local PDF conversion |
 | Standalone and full source packages | Builder and checksums verified in CI; native host tests pending |
@@ -36,7 +36,7 @@ Authorized inputs → scope and discovery → interactive advisory → evidence-
 
 ## Start here
 
-Read [SKILL.md](SKILL.md) for the framework or use [standalone instructions](packages/standalone/SIRAH.md) in a text-only assistant. Local tests: `python -m unittest discover -s tests -p 'test_*.py'` and `node --test tests/*.test.mjs`. See [local adapters](docs/LOCAL_ADAPTERS.md), [document export](docs/DOCUMENT_EXPORT.md), and [execution workflows](core/executable-workflows.md). See [user guide](docs/USER_GUIDE.en.md), [tracker](docs/IMPLEMENTATION_TRACKER.md), [traceability](docs/REQUIREMENTS_TRACEABILITY.md) and [acceptance](docs/ACCEPTANCE_REPORT.md).
+Read [SKILL.md](SKILL.md) for the framework or use [standalone instructions](packages/standalone/SIRAH.md) in a text-only assistant. Local tests: `python -m unittest discover -s tests -p 'test_*.py'` and `node --test tests/*.test.mjs`. See [local adapters](docs/LOCAL_ADAPTERS.md), [document export](docs/DOCUMENT_EXPORT.md), [structured templates](docs/STRUCTURED_TEMPLATES.md), and [execution workflows](core/executable-workflows.md). See [user guide](docs/USER_GUIDE.en.md), [tracker](docs/IMPLEMENTATION_TRACKER.md), [traceability](docs/REQUIREMENTS_TRACEABILITY.md) and [acceptance](docs/ACCEPTANCE_REPORT.md).
 
 ## Privacy and portability
 
