@@ -5,6 +5,7 @@ from scripts.document_export import make_docx
 from scripts.pdf_conversion import convert_generated_docx
 from scripts.advisory_session import contract,source_record,candidate,propose,decide,update_profile,master_cv,tailored_cv
 from scripts.evidence_export import export_reviewed
+from scripts.job_review import review_job,matrix
 from adapters.local_sources import parse_bytes
 from adapters.career_candidates import credential_candidate
 
@@ -49,7 +50,20 @@ def run():
         assert p==before and len(updated["claims"])==4
         master=master_cv(c,updated,["s1","s2","s3","s4"],"m1")
         master_before=copy.deepcopy(master)
+        master_spec={"baseProfileVersion":"v2","locale":"en","template":"classic-ats","sections":[{"key":"skills","claimIds":["s1"]},{"key":"certificates","claimIds":["s2","s3"]},{"key":"projects","claimIds":["s4"]}]}
+        master_result=export_reviewed(c,updated,master_spec,sources,d,authorized=True,stem="master",formats=("docx","txt"))
+        assert len(master_result["files"])==2
+        master_hashes={n:hashlib.sha256((d/n).read_bytes()).hexdigest() for n in master_result["files"]}
         tc=contract("tailor","task-2",[s["sourceId"] for s in sources],execution="EXECUTE_LOCAL")
+        jd=sources[3]
+        requirements=[]
+        for i,(text,priority) in enumerate([("QGIS","required"),("PostGIS","required"),("Map layouts","preferred")],1):
+            seg=next(x for x in jd["segments"] if x["text"].strip()=="- "+text)
+            requirements.append({"id":"r"+str(i),"text":text,"priority":priority,"priorityReason":"explicit heading fixture","sourceSpan":seg["locator"],"reviewed":True})
+        job=review_job(tc,jd,"job-a",requirements)
+        links=[{"requirementId":rid,"matchStatus":"matched","claimIds":[cid],"explanation":"Synthetic semantic review of exact role","reviewed":True,"jobHash":job["jobHash"],"profileVersion":"v2"} for rid,cid in [("r1","s1"),("r3","s4")]]
+        fit=matrix(tc,updated,job,sources,links)
+        assert fit["requiredUnresolved"]==["r2"]
         variant=tailored_cv(tc,updated,master,"job-a",["s1","s4"],"j1")
         assert master==master_before
         # JD facts never become career facts, even with exact quotes.
@@ -62,9 +76,9 @@ def run():
         assert "tailored.pdf" in result["files"] and result["checks"]["pdf"]["extraction"]["orderedPresence"]=="PASS",result
         text=(d/"tailored.txt").read_text()
         assert "PostGIS" not in text and "Spatial Data Course" not in text and "Used QGIS" in text and "contributed map layouts" in text
-        assert all(hashlib.sha256((d/name).read_bytes()).hexdigest()==h for name,h in hashes.items())
+        assert all(hashlib.sha256((d/name).read_bytes()).hexdigest()==h for name,h in {**hashes,**master_hashes}.items())
         assert [e["text"] for e in variant["entries"]]==[x[2] for x in [requested[0],requested[3]]]
-        print("JOURNEY_RESULTS="+json.dumps({"status":"PASS","sourceTypes":["DOCX","PDF","project MD","JD TXT","chat certificate"],"confirmedFacts":4,"masterFacts":4,"tailoredFacts":2,"originalHashes":"PASS","jdLeak":"REJECTED","actualPdf":"PASS","userDecisions":"synthetic_fixture","naturalLanguageDialogue":"NOT_RUN"}))
+        print("JOURNEY_RESULTS="+json.dumps({"status":"PASS","sourceTypes":["DOCX","PDF","project MD","JD TXT","chat certificate"],"confirmedFacts":4,"masterFacts":4,"masterFiles":2,"masterHashes":"PASS","requiredUnknown":["r2"],"tailoredFacts":2,"originalHashes":"PASS","jdLeak":"REJECTED","actualPdf":"PASS","userDecisions":"synthetic_fixture","naturalLanguageDialogue":"NOT_RUN"}))
         # Small actual rendered preview of this synthetic output, for visual inspection.
         subprocess.run(["pdftoppm","-f","1","-l","1","-scale-to","1000","-png",str(d/"tailored.pdf"),str(d/"preview")],check=True,capture_output=True,timeout=30)
         image=next(d.glob("preview-*.png")).read_bytes()

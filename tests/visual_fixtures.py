@@ -33,7 +33,7 @@ def run():
             subprocess.run(["pdftoppm","-scale-to","900","-png",str(pdf),str(d/(stem+"-page"))],check=True,capture_output=True,timeout=60)
             images=sorted(d.glob(stem+"-page-*.png"))
             assert len(images)==count
-            rows.append({"fixture":stem,"pages":count,"nonemptyPages":True,"orderedPresence":report["checks"]["pdf"]["extraction"]["orderedPresence"],"missingEntryIndices":report["checks"]["pdf"]["extraction"]["missingEntryIndices"],"outOfOrderIndices":report["checks"]["pdf"]["extraction"]["outOfOrderIndices"],"linkTargets":report["checks"]["linkTargets"],"visualReview":"PENDING"})
+            rows.append({"fixture":stem,"pages":count,"nonemptyPages":True,"orderedPresence":report["checks"]["pdf"]["extraction"]["orderedPresence"],"missingEntryIndices":report["checks"]["pdf"]["extraction"]["missingEntryIndices"],"outOfOrderIndices":report["checks"]["pdf"]["extraction"]["outOfOrderIndices"],"linkTargets":report["checks"]["linkTargets"],"alternativeExtractors":{k:v["orderedPresence"] for k,v in report["checks"]["pdf"]["alternativeExtractors"].items()},"atsReadiness":report["checks"]["pdf"]["atsReadiness"],"visualReview":"PENDING"})
             for i,img in enumerate(images,1):
                 raw=img.read_bytes()
                 if len(raw)<=220000:print("VISUAL_PREVIEW "+stem+" "+str(i)+" "+base64.b64encode(raw).decode("ascii"))
