@@ -49,8 +49,8 @@ def _paragraphs(raw):
     body=root.find(W+"body")
     if body is None:raise ValueError("missing body")
     return list(body.iter(W+"p"))
-def _replace_docx_text(parts,changes):
-    raw=parts["word/document.xml"];ps=_paragraphs(raw);edits=[];expected={}
+def _replace_docx_text(raw,changes):
+    ps=_paragraphs(raw);edits=[];expected={}
     for ch in changes:
         i=ch["paragraph"]
         if type(i) is not int or not 1<=i<=len(ps) or i in expected:raise ValueError("invalid paragraph index")
