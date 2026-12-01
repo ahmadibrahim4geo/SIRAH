@@ -105,30 +105,12 @@ def export(profile,selection,directory,*,authorized=False,stem="resume-v1",local
     blobs={"docx":docx,"html":make_html(entries,locale,style),"txt":text.encode(),"md":("# "+text).encode(),"json":json.dumps({"schemaVersion":"1.0","locale":locale,"entries":[{"text":e["text"]} for e in entries]},ensure_ascii=False,indent=2).encode()}
     report={"files":[],"checks":{"claimSelection":"PASS","docxXmlRoundtrip":"PASS","nativeVisualReview":"NOT_RUN","pdf":"NOT_APPLICABLE","commercialATS":"NOT_RUN"},"limitations":["linear prototype: section layouts, actual hyperlinks, multi-column design, Word rendering and font availability not validated; no automatic semantic claim verification"]}
     if "pdf" in formats:
-        if not allow_local_pdf:
-            report["checks"]["pdf"]="BLOCKED"
-            report["limitations"].append("explicit local PDF conversion authorization required")
-        else:
-            binary=shutil.which("soffice") or shutil.which("libreoffice")
-            if not binary:
-                report["checks"]["pdf"]="BLOCKED"; report["limitations"].append("local LibreOffice not available")
-            else:
-                try:
-                    with tempfile.TemporaryDirectory() as td:
-                        d=Path(td); src=d/"resume.docx"; src.write_bytes(docx)
-                        subprocess.run([binary,"-env:UserInstallation="+(d/"lo-profile").as_uri(),"--headless","--convert-to","pdf","--outdir",str(d),str(src)],check=True,timeout=90,capture_output=True)
-                        pdf=(d/"resume.pdf").read_bytes()
-                        if not pdf.startswith(b"%PDF-"): raise ValueError("invalid PDF")
-                        blobs["pdf"]=pdf
-                        parsed=parse_bytes(pdf,".pdf")
-                        combined=" ".join(s["text"] for s in parsed["segments"])
-                        norm=lambda x:" ".join(x.split())
-                        missing=[i for i,e in enumerate(entries) if norm(e["text"]) not in norm(combined)]
-                        report["checks"]["pdf"]="PARTIAL"
-                        report["pdfExtraction"]={"status":parsed["status"],"missingEntryIndices":missing}
-                        report["limitations"].append("PDF converted; visual QA NOT_RUN; parser may not preserve RTL or reading order")
-                except (OSError,subprocess.SubprocessError,ValueError):
-                    report["checks"]["pdf"]="BLOCKED";report["limitations"].append("local PDF conversion failed")
+        from scripts.pdf_conversion import convert_generated_docx
+        pdf,result=convert_generated_docx(docx,expected,authorized=allow_local_pdf)
+        report["checks"]["pdf"]=result["status"]
+        report["pdfDetails"]=result
+        if pdf is not None:blobs["pdf"]=pdf
+        report["limitations"].extend(result["limitations"])
     # Preflight collisions before writing any file; exclusive creation also guards race.
     for ext in formats:
         if ext in blobs and (directory/(stem+"."+ext)).exists(): raise FileExistsError("output already exists")

@@ -1,0 +1,31 @@
+name: SIRAH optional native integration
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'adapters/**'
+      - 'tests/native_integration.py'
+      - '.github/workflows/native-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install optional tools only in disposable synthetic CI
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libreoffice-writer poppler-utils tesseract-ocr tesseract-ocr-ara tesseract-ocr-eng fonts-dejavu-core python3-pypdf
+          dpkg-query -W libreoffice-writer poppler-utils tesseract-ocr tesseract-ocr-ara tesseract-ocr-eng fonts-dejavu-core python3-pypdf
+          for p in libreoffice-writer poppler-utils tesseract-ocr tesseract-ocr-ara tesseract-ocr-eng fonts-dejavu-core python3-pypdf; do
+            test -r "/usr/share/doc/$p/copyright"
+            echo "$p copyright-file present"
+          done
+      - name: Run actual synthetic PDF and OCR integration
+        run: /usr/bin/python3 -m tests.native_integration

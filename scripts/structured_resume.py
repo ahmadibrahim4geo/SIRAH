@@ -168,10 +168,10 @@ def verify_docx(data,v):
     table_count=len(list(root.iter(NS+"tbl")))
     if not v["expertiseGrid"] and table_count:raise ValueError("unexpected table in linear template")
     return {"textOrder":"PASS","tableCount":table_count,"nativeVisualReview":"NOT_RUN","commercialATS":"NOT_RUN"}
-def export_structured(profile,spec,directory,*,authorized=False,stem="resume-v1",formats=("docx","html","txt","md","json")):
+def export_structured(profile,spec,directory,*,authorized=False,stem="resume-v1",formats=("docx","html","txt","md","json"),allow_local_pdf=False):
     if not authorized:raise PermissionError("explicit export authorization required")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,60}",stem):raise ValueError("unsafe output stem")
-    if len(set(formats))!=len(formats) or set(formats)-{"docx","html","txt","md","json"}:raise ValueError("unsupported format")
+    if len(set(formats))!=len(formats) or set(formats)-{"docx","html","txt","md","json","pdf"}:raise ValueError("unsupported format")
     v=layout(profile,spec);document=docx(v);checks=verify_docx(document,v)
     txt="\n\n".join(_all_texts(v))+"\n"
     md="\n".join(["# "+_header_texts(v)[0],*_header_texts(v)[1:],*[e["text"] for e in v["contacts"]]])+"\n"
@@ -179,9 +179,16 @@ def export_structured(profile,spec,directory,*,authorized=False,stem="resume-v1"
     # JSON is selected content only, not evidence locators or the private master profile.
     public={"locale":v["locale"],"header":_header_texts(v),"contacts":[e["text"] for e in v["contacts"]],"sections":[{"key":g["key"],"heading":g["label"],"entries":[x["text"] for x in g["entries"]]} for g in v["sections"]]}
     data={"docx":document,"html":html_doc(v),"txt":txt.encode(),"md":md.encode(),"json":json.dumps(public,ensure_ascii=False,indent=2).encode()}
+    checks["pdf"]={"status":"NOT_APPLICABLE"}
+    if "pdf" in formats:
+        from scripts.pdf_conversion import convert_generated_docx
+        pdf,report=convert_generated_docx(document,_all_texts(v),authorized=allow_local_pdf)
+        checks["pdf"]=report
+        if pdf is not None:data["pdf"]=pdf
     directory=Path(directory).resolve(strict=True)
     for fmt in formats:
         if (directory/(stem+"."+fmt)).exists():raise FileExistsError("output already exists")
     files=[]
-    for fmt in formats:files.append(_write_new(directory,stem+"."+fmt,data[fmt]).name)
-    return {"status":"PARTIAL","files":files,"checks":checks,"limitations":["OOXML structural and order checks only, inspect actual pages in Word or equivalent; no native PDF for this structured renderer yet","contact consent does not authorize upload or sharing; no automatic hyperlinks or page count guarantee"]}
+    for fmt in formats:
+        if fmt in data:files.append(_write_new(directory,stem+"."+fmt,data[fmt]).name)
+    return {"status":"PARTIAL","files":files,"checks":checks,"limitations":["OOXML structural checks and optional local PDF conversion; inspect actual rendered pages; PDF extraction does not certify visual order","contact consent does not authorize upload or sharing; no automatic hyperlinks or page count guarantee"]}
