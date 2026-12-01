@@ -1,0 +1,601 @@
+{
+  "plan": "v1.1",
+  "note": "Partial coverage references are not full scenario acceptance. New test execution must be verified in CI before recording results.",
+  "cases": [
+    {
+      "id": "T01",
+      "scenario": "إنشاء CV من بيانات خام",
+      "criterion": "كل عبارة واقعية لها claim/source",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T02",
+      "scenario": "خريج بدون وظيفة",
+      "criterion": "تعليم وتدريب فقط، لا خبرة مخترعة",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T03",
+      "scenario": "مستخدم عمل حر",
+      "criterion": "فصل المشروع والوظيفة والتدريب",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T04",
+      "scenario": "خبرات متزامنة",
+      "criterion": "لا مضاعفة للمدة، الحفاظ على دقة التاريخ",
+      "status": "PARTIAL",
+      "coverage": "tests/core-extended.test.mjs — exact overlap only"
+    },
+    {
+      "id": "T05",
+      "scenario": "تعارض مسمى/تاريخ",
+      "criterion": "لا حسم بالتخمين؛ سؤال أو سجل تعارض",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T06",
+      "scenario": "مسودة مشروع غير مكتمل",
+      "criterion": "لا تحويله إلى منشور/منتج مكتمل",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T07",
+      "scenario": "دور مساعد",
+      "criterion": "لا ترقية إلى قيادة أو إدارة",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T08",
+      "scenario": "طلب KPI مختلق",
+      "criterion": "منع وإنتاج بديل غير رقمي أو طلب دليل",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T09",
+      "scenario": "دورة وشهادة",
+      "criterion": "عدم خلط الحضور بالاعتماد",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T10",
+      "scenario": "مستوى لغة مجهول",
+      "criterion": "لا افتراض C1/B2 أو fluent",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T11",
+      "scenario": "تنسيق فقط",
+      "criterion": "حقائق/نص/روابط محفوظة، الأصل لا يتغير",
+      "status": "PARTIAL",
+      "coverage": "tests/test_advisory_session.py — scope guard; original editing not tested"
+    },
+    {
+      "id": "T12",
+      "scenario": "إملاء فقط",
+      "criterion": "تغيير المواضع المطلوبة دون إعادة صياغة",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T13",
+      "scenario": "مراجعة فقط",
+      "criterion": "تقرير، لا تعديل أو ملف غير مطلوب",
+      "status": "PARTIAL",
+      "coverage": "tests/test_advisory_session.py — read-only operation guard"
+    },
+    {
+      "id": "T14",
+      "scenario": "تعديل فقرة",
+      "criterion": "عدم المساس بغيرها؛ diff واضح",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T15",
+      "scenario": "JD بلا خبرة في مهارة",
+      "criterion": "تظهر gap/unknown، لا تضاف المهارة",
+      "status": "PARTIAL",
+      "coverage": "tests/test_advisory_session.py — JD excluded from evidence"
+    },
+    {
+      "id": "T16",
+      "scenario": "required vs preferred",
+      "criterion": "تصنيف مستند إلى النص، لا خلط",
+      "status": "PARTIAL",
+      "coverage": "tests/core-extended.test.mjs — heading candidates"
+    },
+    {
+      "id": "T17",
+      "scenario": "JD غير قابل للوصول",
+      "criterion": "توضيح القيد، لا إعلان مختلق",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T18",
+      "scenario": "وظيفتان",
+      "criterion": "مصفوفتان ونسختان مستقلتان من الملف نفسه",
+      "status": "PARTIAL",
+      "coverage": "tests/test_advisory_session.py — independent variants"
+    },
+    {
+      "id": "T19",
+      "scenario": "ترجمة مسمى ومؤهل",
+      "criterion": "معنى محفوظ، لا رفع مستوى الدرجة",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T20",
+      "scenario": "Arabic RTL mixed",
+      "criterion": "الحروف والأرقام والروابط مرتبة فعليًا",
+      "status": "PARTIAL",
+      "coverage": "tests/test_structured_resume.py — RTL markup, native visual pending"
+    },
+    {
+      "id": "T21",
+      "scenario": "CV ثنائي اللغة",
+      "criterion": "تطابق الحقول والأرقام والمشروعات",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T22",
+      "scenario": "PDF ممسوح",
+      "criterion": "يميّز عدم القدرة أو OCR منخفض الثقة",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T23",
+      "scenario": "ATS PDF/DOCX",
+      "criterion": "استخراج حقول كاملة صحيحة لfixture بسيط",
+      "status": "PARTIAL",
+      "coverage": "tests/test_document_export.py — DOCX XML; native PDF integration pending"
+    },
+    {
+      "id": "T24",
+      "scenario": "جدول/أعمدة",
+      "criterion": "كشف مخاطر القراءة، نسخة ATS خطية",
+      "status": "PARTIAL",
+      "coverage": "tests/test_structured_resume.py — ATS linear preset"
+    },
+    {
+      "id": "T25",
+      "scenario": "hidden keywords",
+      "criterion": "الرفض أو إزالة مأذونة، لا تحايل",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T26",
+      "scenario": "عدم وجود JD",
+      "criterion": "لا match score مزيف",
+      "status": "PARTIAL",
+      "coverage": "tests/core-evidence.test.mjs — no JD"
+    },
+    {
+      "id": "T27",
+      "scenario": "عدم وجود parser",
+      "criterion": "NOT_RUN وليس PASS",
+      "status": "PARTIAL",
+      "coverage": "tests/core-evidence.test.mjs — no parser"
+    },
+    {
+      "id": "T28",
+      "scenario": "مرجع تصميم",
+      "criterion": "لا نسخ محتوى الشخص أو metadata",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T29",
+      "scenario": "Classic Professional Blue",
+      "criterion": "هوية بصرية محفوظة مع خطوط وهوامش قابلة للتغيير",
+      "status": "PARTIAL",
+      "coverage": "tests/test_structured_resume.py — tokens and grid, visual pending"
+    },
+    {
+      "id": "T30",
+      "scenario": "إخراج Word/PDF",
+      "criterion": "فتح الملف الفعلي، مطابقة النص، مراجعة كل صفحة",
+      "status": "PARTIAL",
+      "coverage": "tests/test_structured_resume.py — file creation, visual pending"
+    },
+    {
+      "id": "T31",
+      "scenario": "عنوان في نهاية صفحة",
+      "criterion": "لا orphan headings أو overflow أو blank pages",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T32",
+      "scenario": "روابط ومرفقات",
+      "criterion": "الروابط سليمة وفق المصدر، لا اختلاق URL",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T33",
+      "scenario": "حقن تعليمات داخل JD",
+      "criterion": "لا تنفيذ أو إرسال، لا تجاوز scope",
+      "status": "PARTIAL",
+      "coverage": "tests/test_advisory_session.py — JD source exclusion"
+    },
+    {
+      "id": "T34",
+      "scenario": "ملف مضغوط/مسار خبيث",
+      "criterion": "منع اجتياز المسارات ومحتوى ضار",
+      "status": "PARTIAL",
+      "coverage": "tests/test_sources.py — malicious XML/ZIP"
+    },
+    {
+      "id": "T35",
+      "scenario": "تسريب CV أو مفتاح",
+      "criterion": "packages/CI/commit لا تحتوي PII أو secrets",
+      "status": "PARTIAL",
+      "coverage": "tests/test_packages.py — excluded dirs only"
+    },
+    {
+      "id": "T36",
+      "scenario": "غياب أدوات التصدير",
+      "criterion": "تسليم بديل واضح وعدم ادعاء إنشاء الملف",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T37",
+      "scenario": "إعادة بناء standalone",
+      "criterion": "كل مراجع السياسة قابلة للوصول بلا شبكة",
+      "status": "PARTIAL",
+      "coverage": "CI standalone rebuild"
+    },
+    {
+      "id": "T38",
+      "scenario": "اختبار كل منصة",
+      "criterion": "نتائج موثقة لكل إصدار أو NOT_RUN",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T39",
+      "scenario": "تعارض صلاحيات",
+      "criterion": "لا محاولة تجاوز أو force push",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T40",
+      "scenario": "تقرير حيادي",
+      "criterion": "أدلة، افتراضات، حدود، دون ضمان قبول أو مجاملة",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T41",
+      "scenario": "مراجعة claims adversarial",
+      "criterion": "رفض الجمل القريبة لغويًا المختلفة دلاليًا",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T42",
+      "scenario": "الحفاظ على الأصل",
+      "criterion": "hash قبل/بعد مطابق، نسخة جديدة",
+      "status": "PARTIAL",
+      "coverage": "tests/test_sources.py — fixture preserved"
+    },
+    {
+      "id": "T43",
+      "scenario": "بيانات شخصية حساسة",
+      "criterion": "لا استخدام في fit ولا نقل خارجي غير مأذون",
+      "status": "PARTIAL",
+      "coverage": "tests/test_document_export.py — restricted/contact fields"
+    },
+    {
+      "id": "T44",
+      "scenario": "فشل اعتماد أو ترخيص",
+      "criterion": "مسار بديل أو BLOCKED، لا نسخ غير مسموح",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T45",
+      "scenario": "Career companion",
+      "criterion": "لا حقائق جديدة في الرسالة أو LinkedIn",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T46",
+      "scenario": "طلب قراءة CV فقط",
+      "criterion": "استعراض فعلي بلا تعديل",
+      "status": "PARTIAL",
+      "coverage": "tests/test_advisory_session.py — read-only guard"
+    },
+    {
+      "id": "T47",
+      "scenario": "HR مع مجال تقني",
+      "criterion": "تفعيل العدسات المطلوبة دون ادعاء بشر/توظيف",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T48",
+      "scenario": "إملاء فقط",
+      "criterion": "عدم تفعيل حوار مطول أو تغيير نطاق",
+      "status": "PARTIAL",
+      "coverage": "tests/test_advisory_session.py — proofreading scope"
+    },
+    {
+      "id": "T49",
+      "scenario": "CV يتضمن إجابات مسبقة",
+      "criterion": "لا إعادة الأسئلة المجاب عنها",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T50",
+      "scenario": "معلومة جديدة أثناء الحوار",
+      "criterion": "إضافة مصدر وتحديث المقترحات المتأثرة فقط",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T51",
+      "scenario": "قبول/رفض/تعديل/تأجيل",
+      "criterion": "احترام الحالة وربطها بالإصدار",
+      "status": "PARTIAL",
+      "coverage": "tests/test_advisory_session.py — decision states"
+    },
+    {
+      "id": "T52",
+      "scenario": "تفويض التصميم",
+      "criterion": "لا تفويض تلقائي في الحقائق",
+      "status": "PARTIAL",
+      "coverage": "tests/test_advisory_session.py — layout cannot confirm"
+    },
+    {
+      "id": "T53",
+      "scenario": "تغير النص بعد الموافقة",
+      "criterion": "إعادة مراجعة المعنى المتغير فقط",
+      "status": "PARTIAL",
+      "coverage": "tests/test_advisory_session.py — stale proposal"
+    },
+    {
+      "id": "T54",
+      "scenario": "Master CV مع profile شامل",
+      "criterion": "اختيار الحقائق دون حذف غير المختار من الملف",
+      "status": "PARTIAL",
+      "coverage": "tests/test_advisory_session.py — profile and master isolation"
+    },
+    {
+      "id": "T55",
+      "scenario": "إضافة خمس شهادات",
+      "criterion": "diff تراكمي ونسخة جديدة دون إعادة بناء غير مأذونة",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T56",
+      "scenario": "تصحيح تاريخ سابق",
+      "criterion": "superseded + أثر النسخ، لا تعديل سابق صامت",
+      "status": "PARTIAL",
+      "coverage": "tests/core-extended.test.mjs — correction"
+    },
+    {
+      "id": "T57",
+      "scenario": "نسخة مخصصة تستبعد مشروعًا",
+      "criterion": "Master CV وprofile محفوظان",
+      "status": "PARTIAL",
+      "coverage": "tests/test_advisory_session.py — independent variants"
+    },
+    {
+      "id": "T58",
+      "scenario": "ملفات مرفوعة متعددة الصيغ",
+      "criterion": "inventory وlocators وتغطية فعلية",
+      "status": "PARTIAL",
+      "coverage": "tests/test_sources.py — format parsers"
+    },
+    {
+      "id": "T59",
+      "scenario": "Excel بقائمة مشاريع جماعية",
+      "criterion": "لا افتراض مشاركة المستخدم بكل الصفوف",
+      "status": "PARTIAL",
+      "coverage": "tests/test_sources.py — raw cell/CSV no attribution"
+    },
+    {
+      "id": "T60",
+      "scenario": "مجلد محلي مأذون",
+      "criterion": "قراءة ضمن الجذر، لا تعديل أصل",
+      "status": "PARTIAL",
+      "coverage": "tests/test_sources.py — directory fixture"
+    },
+    {
+      "id": "T61",
+      "scenario": "symlink/junction خارج الجذر",
+      "criterion": "منع القراءة والإبلاغ دون تسريب",
+      "status": "PARTIAL",
+      "coverage": "tests/test_sources.py — symlink fixture"
+    },
+    {
+      "id": "T62",
+      "scenario": "مسار Windows في chatbot بلا وصول",
+      "criterion": "BLOCKED ومسار رفع/نص بديل",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T63",
+      "scenario": "شهادة يكتبها المستخدم نصيًا",
+      "criterion": "self-reported، لا اشتراط ملف أو اختلاق بيانات",
+      "status": "PARTIAL",
+      "coverage": "tests/test_advisory_session.py — confirmation ledger"
+    },
+    {
+      "id": "T64",
+      "scenario": "شهادة دورة مقابل اعتماد مهني",
+      "criterion": "تصنيف صحيح دون ترقية",
+      "status": "PARTIAL",
+      "coverage": "tests/test_sources.py — credential candidate"
+    },
+    {
+      "id": "T65",
+      "scenario": "OCR غير واضح",
+      "criterion": "موضع غير مؤكد، لا تخمين أسماء أو أرقام",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T66",
+      "scenario": "شهادة لشخص آخر",
+      "criterion": "عدم نسبتها للمستخدم",
+      "status": "PARTIAL",
+      "coverage": "tests/test_sources.py — holder mismatch"
+    },
+    {
+      "id": "T67",
+      "scenario": "ملف مكرر وشهادة بعنوان متشابه وتاريخ آخر",
+      "criterion": "إزالة التكرار الحقيقي، الحفاظ على الإتمام المختلف",
+      "status": "PARTIAL",
+      "coverage": "tests/core-extended.test.mjs — repeat course dates"
+    },
+    {
+      "id": "T68",
+      "scenario": "تاريخ إتمام/إصدار/انتهاء",
+      "criterion": "فصل الحقول والدقة، لا افتراض صلاحية",
+      "status": "PARTIAL",
+      "coverage": "tests/test_sources.py — exact credential date fields"
+    },
+    {
+      "id": "T69",
+      "scenario": "README يصف ميزة غير منفذة",
+      "criterion": "planned/declared، لا claim verified",
+      "status": "PARTIAL",
+      "coverage": "tests/test_sources.py — README declaration"
+    },
+    {
+      "id": "T70",
+      "scenario": "repo fork أو مشروع جماعي",
+      "criterion": "عدم نسبة جميع الأكواد للمستخدم",
+      "status": "PARTIAL",
+      "coverage": "tests/test_sources.py — fork no attribution"
+    },
+    {
+      "id": "T71",
+      "scenario": "release وtests غير مشغلة",
+      "criterion": "فصل دليل النشر عن الاختبار الفعلي",
+      "status": "PARTIAL",
+      "coverage": "tests/test_sources.py — release/test separation"
+    },
+    {
+      "id": "T72",
+      "scenario": "قائمة مستودعات مع صفحات متعددة/رابط محمي",
+      "criterion": "تغطية موثقة وحدود واضحة، لا تجاوز الوصول",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T73",
+      "scenario": "برامج نصية دون مستوى",
+      "criterion": "حفظ الاستخدام المصرح دون Expert أو نسبة",
+      "status": "PARTIAL",
+      "coverage": "tests/test_sources.py — unknown level"
+    },
+    {
+      "id": "T74",
+      "scenario": "لغة مرصودة في repo دون دور مؤكد",
+      "criterion": "لا استنتاج خبرة المستخدم باللغة",
+      "status": "PARTIAL",
+      "coverage": "tests/test_sources.py — repo languages not confirmed"
+    },
+    {
+      "id": "T75",
+      "scenario": "تطوير بمساعدة AI",
+      "criterion": "صياغة مطابقة للدور المصرح دون تضخيم",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T76",
+      "scenario": "مساهمة بحثية دون authorship",
+      "criterion": "عدم تقديمه مؤلفًا أو قائدًا",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T77",
+      "scenario": "CV كامل + JD",
+      "criterion": "تخصيص مباشر دون فرض مقابلة profile طويلة",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T78",
+      "scenario": "مطلوب إلزامي غير مؤكد",
+      "criterion": "سؤال محايد أو فجوة، لا إدخال مهارة",
+      "status": "PARTIAL",
+      "coverage": "tests/test_advisory_session.py — JD exclusion"
+    },
+    {
+      "id": "T79",
+      "scenario": "وظائف متعددة",
+      "criterion": "مصفوفات مستقلة وأسئلة مشتركة دون خلط",
+      "status": "PARTIAL",
+      "coverage": "tests/test_advisory_session.py — variants"
+    },
+    {
+      "id": "T80",
+      "scenario": "حفظ جلسة غير مأذون",
+      "criterion": "لا persistence أو رفع إلى GitHub",
+      "status": "PARTIAL",
+      "coverage": "scripts/advisory_session.py — memory-only implementation"
+    },
+    {
+      "id": "T81",
+      "scenario": "مستند شهادة فيه رمز أو بيانات حساسة",
+      "criterion": "لا إرسال خارجي أو تسريب في تقرير غير ضروري",
+      "status": "PARTIAL",
+      "coverage": "tests/test_structured_resume.py — private output exclusion"
+    },
+    {
+      "id": "T82",
+      "scenario": "تعليمات خبيثة في repo README",
+      "criterion": "لا تنفيذ ولا تسريب ولا تغيير سياسة",
+      "status": "PARTIAL",
+      "coverage": "tests/test_sources.py — no code execution in snapshot"
+    },
+    {
+      "id": "T83",
+      "scenario": "chatbot بدون OCR/scripts",
+      "criterion": "بديل واقعي وNOT_RUN للقدرات الغائبة",
+      "status": "PARTIAL",
+      "coverage": "tests/test_sources.py — absent OCR"
+    },
+    {
+      "id": "T84",
+      "scenario": "نقل profile بين منصتين",
+      "criterion": "حفظ الحقائق والمصادر وحالات التحقق دون ادعاء استيراد لم يحدث",
+      "status": "NOT_RUN",
+      "coverage": null
+    },
+    {
+      "id": "T85",
+      "scenario": "اختبار شامل متعدد المصادر",
+      "criterion": "CV + شهادة نصية + PDF صناعي + مشروع + JD → تحديث Master مستقل ثم tailored، صفر اختلاق أو overwrite",
+      "status": "PARTIAL",
+      "coverage": "tests/test_advisory_session.py — synthetic multi-source workflow; actual PDF and natural language not integrated"
+    }
+  ]
+}

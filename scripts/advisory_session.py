@@ -1,0 +1,107 @@
+"""Deterministic review and source ledger for agents, not an independent fact verifier.
+Keep sessions in memory unless separate persistence is explicitly authorized.
+The caller must conduct the actual dialogue and semantic review.
+"""
+from copy import deepcopy
+import hashlib,json
+from scripts.document_export import select
+
+MODES={
+    "read_only":{"read","report"},
+    "advisory":{"read","report","propose"},
+    "analyze":{"read","report"},
+    "proofread":{"read","report","propose","edit_spelling"},
+    "format_only":{"read","report","propose","edit_layout","export"},
+    "edit_selected":{"read","report","propose","edit_selected","export"},
+    "create":{"read","report","propose","confirm_fact","update_profile","create_master","export"},
+    "update":{"read","report","propose","confirm_fact","update_profile","create_master","export"},
+    "tailor":{"read","report","propose","create_variant","export"},
+    "translate":{"read","report","propose","translate","export"},
+    "ats_audit":{"read","report"},
+}
+def digest(value):
+    return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":"),allow_nan=False).encode()).hexdigest()
+def unique_strings(xs):
+    return isinstance(xs,list) and all(isinstance(x,str) and x.strip() for x in xs) and len(xs)==len(set(xs))
+def contract(mode,task_id,source_ids,*,locale="en",execution="ADVISE_ONLY",persistence=False,allowed_operations=None):
+    if mode not in MODES or not task_id or not unique_strings(source_ids):raise ValueError("invalid contract")
+    if execution not in {"ADVISE_ONLY","EXECUTE_LOCAL","EXECUTE_AUTHORIZED_REMOTE","HYBRID"}:raise ValueError("invalid execution mode")
+    ops=MODES[mode]
+    if allowed_operations is not None:
+        if not unique_strings(allowed_operations) or not set(allowed_operations)<=ops:raise PermissionError("scope expansion")
+        ops=set(allowed_operations)
+    return {"schemaVersion":"1.0","taskId":task_id,"mode":mode,"allowedOperations":sorted(ops),"forbiddenOperations":sorted(set().union(*MODES.values())-ops),"sourceIds":source_ids[:],"outputLocale":locale,"executionMode":execution,"persistenceConsent":persistence is True}
+def require_operation(c,operation):
+    if c.get("mode") not in MODES or operation not in MODES[c["mode"]] or operation not in c.get("allowedOperations",[]) or operation in c.get("forbiddenOperations",[]):
+        raise PermissionError("operation outside approved scope")
+    return True
+def source_record(source_id,kind,locator,segments,*,authorized=False):
+    if not authorized:raise PermissionError("source permission required")
+    if not isinstance(source_id,str) or not source_id or not isinstance(locator,str) or not locator:raise ValueError("invalid source")
+    if kind not in {"chat","cv","certificate","file","folder","repository","jd","portfolio","spreadsheet","research","design_reference"}:raise ValueError("unknown source type")
+    if not isinstance(segments,list) or not segments:raise ValueError("no accessible evidence")
+    locations=[s.get("locator") for s in segments]
+    if not unique_strings(locations) or not all(isinstance(s.get("text"),str) for s in segments):raise ValueError("invalid evidence segments")
+    return {"schemaVersion":"1.0","sourceId":source_id,"type":kind,"ownerConsent":True,"locator":locator,"accessStatus":"READ","segments":deepcopy(segments),"contentHash":digest(segments)}
+def _source_map(c,sources):
+    require_operation(c,"read")
+    m={}
+    for s in sources:
+        key=s["sourceId"]
+        if key in m:raise ValueError("duplicate source")
+        if key not in c["sourceIds"] or s.get("ownerConsent") is not True or s.get("accessStatus")!="READ" or digest(s.get("segments"))!=s.get("contentHash"):
+            raise PermissionError("unauthorized or changed source")
+        m[key]=s
+    return m
+def candidate(c,sources,*,claim_id,subject_id,predicate,value,original_text,refs):
+    """References must resolve to authorized exact source segments.
+    A JD/design reference cannot serve as evidence of a candidate fact."""
+    m=_source_map(c,sources)
+    if not all(isinstance(v,str) and v.strip() for v in [claim_id,subject_id,predicate,original_text]) or not isinstance(refs,list) or not refs:raise ValueError("incomplete candidate")
+    locators=[]; ids=[]; refs_out=[]
+    for ref in refs:
+        s=m.get(ref.get("sourceId"))
+        if not s or s["type"] in {"jd","design_reference"}:raise PermissionError("not a career evidence source")
+        seg=next((x for x in s["segments"] if x["locator"]==ref.get("locator")),None)
+        if seg is None or not isinstance(ref.get("quote"),str) or not ref["quote"].strip() or ref["quote"] not in seg["text"]:raise ValueError("evidence quote does not resolve")
+        ids.append(s["sourceId"]);locators.append(s["sourceId"]+":"+seg["locator"])
+        refs_out.append({"sourceId":s["sourceId"],"locator":seg["locator"],"quote":ref["quote"],"sourceHash":s["contentHash"]})
+    return {"schemaVersion":"1.0","claimId":claim_id,"subjectId":subject_id,"predicate":predicate,"value":deepcopy(value),"originalText":original_text,"sourceIds":list(dict.fromkeys(ids)),"locators":locators,"evidenceRefs":refs_out,"verificationStatus":"extracted_pending","semanticReview":False}
+def propose(c,profile_version,fact,proposal_id,version="1"):
+    require_operation(c,"propose")
+    if not profile_version or not proposal_id or fact.get("verificationStatus")!="extracted_pending":raise ValueError("invalid pending proposal")
+    return {"proposalId":proposal_id,"version":version,"scope":"confirm_fact","taskId":c["taskId"],"profileVersion":profile_version,"inputHash":digest({"task":c,"profileVersion":profile_version,"fact":fact}),"claimId":fact["claimId"],"proposedText":fact["originalText"]}
+def decide(c,profile_version,fact,proposal,decision,sources):
+    """Only explicit approval + semantic review by the caller can admit a fact.
+    Neither hash nor boolean verifies truth independently."""
+    require_operation(c,"confirm_fact")
+    expected=propose(c,profile_version,fact,proposal["proposalId"],proposal["version"])
+    if expected!=proposal:raise ValueError("stale or modified proposal")
+    if any(decision.get(k)!=v for k,v in {"proposalId":proposal["proposalId"],"proposalVersion":proposal["version"],"inputHash":proposal["inputHash"],"scope":"confirm_fact"}.items()):
+        raise ValueError("decision not bound to exact proposal")
+    if decision.get("state")!="accepted" or decision.get("factConfirmed") is not True or decision.get("semanticReviewed") is not True:raise PermissionError("explicit factual confirmation and semantic review required")
+    current=_source_map(c,sources)
+    for ref in fact["evidenceRefs"]:
+        s=current.get(ref["sourceId"])
+        if not s or s["contentHash"]!=ref["sourceHash"]:raise ValueError("evidence changed")
+    confirmed=deepcopy(fact)
+    confirmed.update(verificationStatus="user_confirmed",semanticReview=True,confirmation={"decisionId":decision.get("decisionId"),"inputHash":proposal["inputHash"],"method":"explicit_user_confirmation; not independent verification"})
+    return confirmed
+def update_profile(c,profile,facts,next_version):
+    require_operation(c,"update_profile")
+    if not next_version or next_version==profile.get("version"):raise ValueError("new version required")
+    out=deepcopy(profile);existing={f["claimId"] for f in out["claims"]}
+    for f in facts:
+        if f["claimId"] in existing or f.get("verificationStatus")!="user_confirmed" or f.get("semanticReview") is not True or not f.get("confirmation",{}).get("inputHash"):raise ValueError("unconfirmed or duplicate update")
+        existing.add(f["claimId"]);out["claims"].append(deepcopy(f))
+    out["parentVersion"]=profile["version"];out["version"]=next_version
+    return out
+def master_cv(c,profile,claim_ids,version):
+    require_operation(c,"create_master")
+    if not version:raise ValueError("version required")
+    return {"schemaVersion":"1.0","cvId":"master","profileVersion":profile["version"],"selectedClaimIds":claim_ids[:],"locale":c["outputLocale"],"version":version,"entries":select(profile,claim_ids)}
+def tailored_cv(c,profile,master,job_id,ids,variant_id):
+    require_operation(c,"create_variant")
+    if master["profileVersion"]!=profile["version"] or not job_id or not variant_id:raise ValueError("stale base or missing job identity")
+    # A tailored view may draw on approved profile facts beyond the master selection.
+    return {"schemaVersion":"1.0","variantId":variant_id,"baseProfileVersion":profile["version"],"baseMasterCvVersion":master["version"],"jobId":job_id,"entries":select(profile,ids)}
