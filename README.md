@@ -16,7 +16,7 @@
 
 > Improve how professional facts are presented — never invent the facts themselves.
 
-**Status:** Development checkpoint 2; not a production release. [Synthetic CI evidence](https://github.com/ahmadibrahim4geo/SIRAH/actions/runs/46678404019): 22 Python + 14 Node tests passed, standalone rebuild and package checksums passed for commit `7ec5894`.
+**Status:** Development checkpoint 3; not a production release. [Verified synthetic CI](https://github.com/ahmadibrahim4geo/SIRAH/actions/runs/46679599539): 29 Python + 14 Node tests passed, standalone rebuild and both package checksums passed for commit `41cc0a6`.
 
 | Component | Current state |
 | --- | --- |
@@ -27,7 +27,7 @@
 | Job requirements | Explicit heading/bullet candidate extraction, reviewed matching and unknown gaps |
 | Templates | Classic Professional Blue and ATS-minimal structured DOCX/HTML prototypes; configurable sections and optional expertise grid |
 | Intake | Bounded TXT/MD/CSV/basic DOCX/raw XLSX; credential candidates; optional PDF/OCR and public GitHub metadata paths |
-| Document export | Linear DOCX/HTML/TXT/MD/JSON, structural checks; optional local PDF conversion |
+| Document export | Structured and linear DOCX/HTML/TXT/MD/JSON, structural checks; optional local PDF conversion (linear path; actual conversion not yet tested) |
 | Standalone and full source packages | Builder and checksums verified in CI; native host tests pending |
 
 ## Workflow

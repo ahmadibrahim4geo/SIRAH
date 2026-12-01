@@ -14,3 +14,9 @@ New Python source adapters, conservative credential candidates, opt-in GitHub sn
 
 ### Structured-template regression
 [Run 46679397311](https://github.com/ahmadibrahim4geo/SIRAH/actions/runs/46679397311) found one exception-type mismatch in `test_contact_optin`; the restricted field was rejected but with ValueError instead of PermissionError. Adjusted priority of restricted-data check, added linear-export contact consent regression. Re-run required; prior failure retained here.
+
+## Verified CI checkpoint 3 (2026-12-01)
+- [Actions run 46679599539](https://github.com/ahmadibrahim4geo/SIRAH/actions/runs/46679599539), job 142756960710, commit 41cc0a646fc8064574e7eb9e1aec2b368d3a2d7e: SUCCESS after privacy fix.
+- Actual log: Python Ran 29 tests, OK; Node 14 successful cases; standalone rebuild and both ZIP SHA-256 checks succeeded. Includes classic grid, ATS linear version, Arabic RTL OOXML, configurable page, contact consent, stale/duplicate claim rejection and structured synthetic file generation.
+- No native Word visual rendering, structured PDF conversion, real OCR, live network adapter, actual employer ATS, full JSON Schema validation, semantic multi-turn evaluation or native platform certification. These are focused tests, not 43 of the 85 acceptance scenarios.
+- Source-only bundles were generated in temporary CI directories and checked, not published as downloadable releases.

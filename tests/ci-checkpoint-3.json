@@ -1,0 +1,18 @@
+{
+  "commit": "41cc0a646fc8064574e7eb9e1aec2b368d3a2d7e",
+  "workflowRun": 46679599539,
+  "jobId": 142756960710,
+  "conclusion": "success",
+  "python": {
+    "tests": 29,
+    "passed": 29
+  },
+  "node": {
+    "tests": 14,
+    "passed": 14
+  },
+  "standaloneRebuild": "PASS",
+  "packageChecksums": "PASS",
+  "earlierFailedRun": 46679397311,
+  "acceptancePlan": "PARTIAL; no blanket T01–T85 PASS"
+}
