@@ -1,2 +1,4 @@
 # Acceptance — initial implementation checkpoint
 17 focused deterministic checks executed in a V8 JavaScript isolate against the same pure functions written to scripts/career-core.mjs: 17 PASS. This is NOT execution of the Node test suite or all T01–T85. No semantic LLM evaluations, native DOCX/PDF rendering, parser, OCR, local filesystem adapter, platform smoke test or security certification. SemanticReview and exact text rely on actual authorized human/agent review; a boolean is not independent verification. Match matrix stores reviewed decisions, not an automated semantic matcher. Schemas initial structural specifications; complete validation not yet implemented. Test report: tests/initial-v8-results.json.
+
+Standalone snapshot assembled directly from seven canonical policy files with an original text workflow. Structural checks confirmed policy, version isolation and text fallback are present. Node builder execution and all host behavior tests remain NOT_RUN.

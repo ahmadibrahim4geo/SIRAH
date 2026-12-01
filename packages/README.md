@@ -1,0 +1,2 @@
+# Development distribution
+`standalone/SKILL.md` and `standalone/SIRAH.md` contain policy and text workflow. Copy the instructions to a host or import the folder only if supported by that host. This is an unreleased development snapshot, not a tested native plugin. No personal profile or private data included. Full framework is the repository. Platform installation and packaging validation remain pending.
