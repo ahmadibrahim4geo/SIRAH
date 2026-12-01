@@ -21,3 +21,10 @@
 - Six core data contracts strengthened; all 19 meta-schemas checked, 8 positive records and 3 negative records tested.
 - 57 deterministic tests verified; actual mixed-source synthetic journey and narrow-scope regression added, results pending.
 - Public direct network retry blocked; authorized connector read verified separately. No final release.
+
+## Checkpoint 6 — tested development distribution
+- Scoped DOCX/text edits, reviewed job matching and actual ATS extraction, private transfer, companion outlines, dialogue routing and reviewed wording.
+- Source-style analysis, JSON Resume pending intake, date/conflict metadata, actual safe hyperlinks, expanded visual fixtures, bounded multiple repository inputs and duplicate inventory.
+- All 19 schemas strengthened; 20 valid and 22 negative records verified.
+- 101 deterministic cases and 43 mapped fixture groups PASS. Native mixed-source journey PASS with synthetic decisions. Arabic mixed-script PDF ordered extraction explicitly blocked; no commercial ATS claim.
+- Three downloadable source-only ZIPs and checksums uploaded as a temporary Actions artifact. No final release, license, full security audit or installed-host behavior certification.

@@ -1,2 +1,5 @@
 # Acceptance matrix
 [Machine-readable matrix](../tests/acceptance-matrix.json) reproduces all 85 approved scenario titles and criteria. PARTIAL denotes a related implementation or fixture, not full scenario execution. NOT_RUN denotes no complete scenario evidence. No blanket PASS. Update each case with actual input hash, runtime, output and commit when the full criterion is satisfied.
+
+## Executed fixture evidence
+[Run 46696512849](https://github.com/ahmadibrahim4geo/SIRAH/actions/runs/46696512849) executed 43 mapped groups successfully. Each mapped entry records fixtureStatus, test identifiers, fixture-definition hashes, runtime, commit and actual execution counts. Groups overlap the 101 deterministic tests and must not be added to that count. T85 also has separate [actual native pipeline evidence](https://github.com/ahmadibrahim4geo/SIRAH/actions/runs/46696512588) with synthetic user decisions. Full 85-case behavior pack: [evals/behavior-cases.json](../evals/behavior-cases.json). Live host behavior remains NOT_RUN; source/claim approval tests do not prove semantic correctness. Mixed-script Arabic PDF ordered extraction remains blocked.

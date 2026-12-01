@@ -16,19 +16,21 @@
 
 > Improve how professional facts are presented — never invent the facts themselves.
 
-**Status:** Development checkpoint 5; not a production release. [57 deterministic tests](https://github.com/ahmadibrahim4geo/SIRAH/actions/runs/46687065470) and three package checksums passed. [Offline schema CI](https://github.com/ahmadibrahim4geo/SIRAH/actions/runs/46686881844) checked all 19 meta-schemas and representative records. [Native CI](https://github.com/ahmadibrahim4geo/SIRAH/actions/runs/46682503738) verified bilingual PDF/OCR on two synthetic fixtures.
+**Status:** Tested development distribution; not a production release. [101 deterministic tests and 43 plan-linked fixture groups](https://github.com/ahmadibrahim4geo/SIRAH/actions/runs/46696512849) passed at `6679f46`. [All 19 schemas](https://github.com/ahmadibrahim4geo/SIRAH/actions/runs/46695851237) validated with 20 valid records and 22 negative cases. [Native integration](https://github.com/ahmadibrahim4geo/SIRAH/actions/runs/46696512588) passed synthetic mixed-source creation, isolated tailoring, PDF conversion and OCR; mixed-script Arabic PDF ordered extraction remains blocked. [Download the three tested development ZIPs](https://github.com/ahmadibrahim4geo/SIRAH/actions/runs/46696512849/artifacts/15511384482) (14-day Actions retention; no final release).
 
 | Component | Current state |
 | --- | --- |
 | Governance, advisory and professional roles | Instructional core plus executable scope, source and decision ledger |
 | Specialist skills | 29 instruction modules |
-| Data models | 19 JSON schemas; six core contracts strengthened and offline meta-schema checks verified |
-| Career profile and variants | Evidence-linked selection, versioned additions and correction, strict source/confirmation-bound export |
-| Job requirements | Explicit heading/bullet candidate extraction, reviewed matching and unknown gaps |
-| Templates | Classic Professional Blue and ATS-minimal structured DOCX/HTML prototypes; configurable sections and optional expertise grid |
+| Data models | 19 strengthened JSON schemas; representative valid and negative records verified |
+| Career profile and variants | Evidence-linked selection, metadata/date precision, conflict-aware correction, independent variants, strict export and private transfer |
+| Job requirements | Source-bound reviewed required/preferred criteria, independent job matrices and unknown gaps; no invented match |
+| Templates | Classic Professional Blue and ATS-minimal structured DOCX/HTML prototypes; configurable sections and optional expertise grid; actual rendered samples reviewed |
 | Intake | Bounded TXT/MD/CSV/basic DOCX/raw XLSX; credential candidates; optional PDF/OCR and public GitHub metadata paths |
 | Document export | Structured and linear DOCX/HTML/TXT/MD/JSON, structural checks; optional local PDF conversion for structured and linear; structured bilingual conversion tested |
-| Standalone, full and agent-skill packages | Three ZIP builders/checksums verified; six project-path installs tested, native host discovery pending |
+| Standalone, full and agent-skill packages | Three downloadable development ZIPs and checksums verified; six project-path installs tested, actual host invocation NOT_RUN |
+
+Scoped text/DOCX editing preserves the original and checks unselected content. Reference styling extracts design tokens without reusing reference CV text. Reviewed wording, privacy guards, companion outlines and JSON Resume intake are included.
 
 ## Workflow
 

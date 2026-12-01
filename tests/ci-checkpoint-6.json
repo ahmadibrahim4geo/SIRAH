@@ -1,0 +1,169 @@
+{
+  "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+  "synthetic": {
+    "run": 46696512849,
+    "job": 142817893847,
+    "pythonPassed": 87,
+    "nodePassed": 14,
+    "fixtureGroupsPassed": 43,
+    "artifactId": 15511384482,
+    "artifactUrl": "https://github.com/ahmadibrahim4geo/SIRAH/actions/runs/46696512849/artifacts/15511384482"
+  },
+  "schema": {
+    "run": 46695851237,
+    "job": 142815518816,
+    "metaSchemas": 19,
+    "validRecords": 20,
+    "negativeCases": 22
+  },
+  "native": {
+    "run": 46696512588,
+    "job": 142817893149,
+    "results": [
+      {
+        "locale": "en",
+        "conversion": "PASS",
+        "pdfMarker": "PASS",
+        "pages": 1,
+        "rasterization": "PASS",
+        "ocrExecuted": "PASS",
+        "ocrWords": 9,
+        "ocrMarkerPresent": true,
+        "arabicCharactersObserved": false,
+        "orderedPresence": "PASS",
+        "visualReview": "NOT_RUN"
+      },
+      {
+        "locale": "ar",
+        "conversion": "PASS",
+        "pdfMarker": "PASS",
+        "pages": 1,
+        "rasterization": "PASS",
+        "ocrExecuted": "PASS",
+        "ocrWords": 9,
+        "ocrMarkerPresent": true,
+        "arabicCharactersObserved": true,
+        "orderedPresence": "PASS",
+        "visualReview": "NOT_RUN"
+      }
+    ],
+    "journey": {
+      "status": "PASS",
+      "sourceTypes": [
+        "DOCX",
+        "PDF",
+        "project MD",
+        "JD TXT",
+        "chat certificate"
+      ],
+      "confirmedFacts": 4,
+      "masterFacts": 4,
+      "masterFiles": 2,
+      "masterHashes": "PASS",
+      "requiredUnknown": [
+        "r2"
+      ],
+      "tailoredFacts": 2,
+      "originalHashes": "PASS",
+      "jdLeak": "REJECTED",
+      "actualPdf": "PASS",
+      "userDecisions": "synthetic_fixture",
+      "naturalLanguageDialogue": "NOT_RUN"
+    },
+    "visualExtraction": [
+      {
+        "fixture": "en-classic-original",
+        "pages": 1,
+        "nonemptyPages": true,
+        "orderedPresence": "PASS",
+        "missingEntryIndices": [],
+        "outOfOrderIndices": [],
+        "linkTargets": "PASS",
+        "alternativeExtractors": {
+          "default": "PASS",
+          "raw": "PASS",
+          "layout": "PASS"
+        },
+        "atsReadiness": "PARTIAL_INTERNAL_EXTRACTION",
+        "visualReview": "PENDING"
+      },
+      {
+        "fixture": "ar-classic-original",
+        "pages": 1,
+        "nonemptyPages": true,
+        "orderedPresence": "FAIL",
+        "missingEntryIndices": [
+          4,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "outOfOrderIndices": [],
+        "linkTargets": "PASS",
+        "alternativeExtractors": {
+          "default": "FAIL",
+          "raw": "FAIL",
+          "layout": "FAIL"
+        },
+        "atsReadiness": "BLOCKED_ORDERED_EXTRACTION",
+        "visualReview": "PENDING"
+      },
+      {
+        "fixture": "ar-classic-ats",
+        "pages": 1,
+        "nonemptyPages": true,
+        "orderedPresence": "FAIL",
+        "missingEntryIndices": [
+          4,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "outOfOrderIndices": [],
+        "linkTargets": "PASS",
+        "alternativeExtractors": {
+          "default": "FAIL",
+          "raw": "FAIL",
+          "layout": "FAIL"
+        },
+        "atsReadiness": "BLOCKED_ORDERED_EXTRACTION",
+        "visualReview": "PENDING"
+      },
+      {
+        "fixture": "en-classic-extended",
+        "pages": 2,
+        "nonemptyPages": true,
+        "orderedPresence": "PASS",
+        "missingEntryIndices": [],
+        "outOfOrderIndices": [],
+        "linkTargets": "PASS",
+        "alternativeExtractors": {
+          "default": "PASS",
+          "raw": "PASS",
+          "layout": "PASS"
+        },
+        "atsReadiness": "PARTIAL_INTERNAL_EXTRACTION",
+        "visualReview": "PENDING"
+      }
+    ]
+  },
+  "hostBehavior": "NOT_RUN",
+  "directNetwork": "BLOCKED",
+  "release": "NOT_APPROVED"
+}

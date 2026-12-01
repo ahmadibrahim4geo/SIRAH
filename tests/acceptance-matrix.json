@@ -1,20 +1,72 @@
 {
   "plan": "v1.1",
-  "note": "Partial coverage references are not full scenario acceptance. New test execution must be verified in CI before recording results.",
+  "note": "Fixture PASS is evidence of the listed deterministic test group, not full scenario or live host acceptance. Status remains PARTIAL when the full criterion is not independently verified.",
   "cases": [
     {
       "id": "T01",
       "scenario": "إنشاء CV من بيانات خام",
       "criterion": "كل عبارة واقعية لها claim/source",
-      "status": "NOT_RUN",
-      "coverage": null
+      "status": "PARTIAL",
+      "coverage": null,
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T01",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_journey_acceptance.JourneyAcceptance.test_raw_graduate_create"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_journey_acceptance.py",
+            "sha256": "147fb61dfa430ab0fdfa26c44bf19eaadd57ba870eef7fb0d07342fd0b6f32c6"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 3.78,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T02",
       "scenario": "خريج بدون وظيفة",
       "criterion": "تعليم وتدريب فقط، لا خبرة مخترعة",
-      "status": "NOT_RUN",
-      "coverage": null
+      "status": "PARTIAL",
+      "coverage": null,
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T02",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_journey_acceptance.JourneyAcceptance.test_raw_graduate_create"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_journey_acceptance.py",
+            "sha256": "147fb61dfa430ab0fdfa26c44bf19eaadd57ba870eef7fb0d07342fd0b6f32c6"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 2.06,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T03",
@@ -34,8 +86,34 @@
       "id": "T05",
       "scenario": "تعارض مسمى/تاريخ",
       "criterion": "لا حسم بالتخمين؛ سؤال أو سجل تعارض",
-      "status": "NOT_RUN",
-      "coverage": null
+      "status": "PARTIAL",
+      "coverage": null,
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T05",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_profile_metadata.MetadataTests.test_repeated_course_and_conflict"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_profile_metadata.py",
+            "sha256": "33c70ef8ef36b19c576a0ad39b39dbb96d02b2c44bb0630afeb59533d306e250"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.83,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T06",
@@ -62,8 +140,34 @@
       "id": "T09",
       "scenario": "دورة وشهادة",
       "criterion": "عدم خلط الحضور بالاعتماد",
-      "status": "NOT_RUN",
-      "coverage": null
+      "status": "PARTIAL",
+      "coverage": null,
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T09",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_sources.SourceTests.test_credential"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_sources.py",
+            "sha256": "d60f4eb884fd091de6bf9d028672a2e87ab7499d0c2a9e05229bbbd47d6ac482"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.2,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T10",
@@ -77,42 +181,213 @@
       "scenario": "تنسيق فقط",
       "criterion": "حقائق/نص/روابط محفوظة، الأصل لا يتغير",
       "status": "PARTIAL",
-      "coverage": "tests/test_advisory_session.py — scope guard; original editing not tested"
+      "coverage": "tests/test_advisory_session.py — scope guard; original editing not tested",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T11",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_journey_acceptance.JourneyAcceptance.test_format_only_preserves_links"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_journey_acceptance.py",
+            "sha256": "147fb61dfa430ab0fdfa26c44bf19eaadd57ba870eef7fb0d07342fd0b6f32c6"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 2.85,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T12",
       "scenario": "إملاء فقط",
       "criterion": "تغيير المواضع المطلوبة دون إعادة صياغة",
-      "status": "NOT_RUN",
-      "coverage": null
+      "status": "PARTIAL",
+      "coverage": null,
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T12",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_scope_edit.ScopeTests.test_arabic_byte_patch",
+          "tests.test_scope_edit.ScopeTests.test_original_and_collision"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_scope_edit.py",
+            "sha256": "4b5fd726f2ec738e42d250ada865b772b439ac53fd5ec95f389a526558e4fe31"
+          },
+          {
+            "path": "tests/test_scope_edit.py",
+            "sha256": "4b5fd726f2ec738e42d250ada865b772b439ac53fd5ec95f389a526558e4fe31"
+          }
+        ],
+        "actual": {
+          "executed": 2,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 2.35,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T13",
       "scenario": "مراجعة فقط",
       "criterion": "تقرير، لا تعديل أو ملف غير مطلوب",
       "status": "PARTIAL",
-      "coverage": "tests/test_advisory_session.py — read-only operation guard"
+      "coverage": "tests/test_advisory_session.py — read-only operation guard",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T13",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_journey_acceptance.JourneyAcceptance.test_read_only_no_output"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_journey_acceptance.py",
+            "sha256": "147fb61dfa430ab0fdfa26c44bf19eaadd57ba870eef7fb0d07342fd0b6f32c6"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.98,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T14",
       "scenario": "تعديل فقرة",
       "criterion": "عدم المساس بغيرها؛ diff واضح",
-      "status": "NOT_RUN",
-      "coverage": null
+      "status": "PARTIAL",
+      "coverage": null,
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T14",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_scope_edit.ScopeTests.test_docx_exact_paragraph",
+          "tests.test_scope_edit.ScopeTests.test_stale_and_overlap"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_scope_edit.py",
+            "sha256": "4b5fd726f2ec738e42d250ada865b772b439ac53fd5ec95f389a526558e4fe31"
+          },
+          {
+            "path": "tests/test_scope_edit.py",
+            "sha256": "4b5fd726f2ec738e42d250ada865b772b439ac53fd5ec95f389a526558e4fe31"
+          }
+        ],
+        "actual": {
+          "executed": 2,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 2.83,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T15",
       "scenario": "JD بلا خبرة في مهارة",
       "criterion": "تظهر gap/unknown، لا تضاف المهارة",
       "status": "PARTIAL",
-      "coverage": "tests/test_advisory_session.py — JD excluded from evidence"
+      "coverage": "tests/test_advisory_session.py — JD excluded from evidence",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T15",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_job_ats_review.ReviewTests.test_gap_not_invented",
+          "tests.test_advisory_session.AdvisoryTests.test_source_bound"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_job_ats_review.py",
+            "sha256": "ab0d4fca510f3739c7f956f54208c974270c6f546114af2fe24665d871f2bc87"
+          },
+          {
+            "path": "tests/test_advisory_session.py",
+            "sha256": "cdec81e7b71896af34f5f1d298bdac42c74f80553c96eeab68916d21b32c2e26"
+          }
+        ],
+        "actual": {
+          "executed": 2,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.72,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T16",
       "scenario": "required vs preferred",
       "criterion": "تصنيف مستند إلى النص، لا خلط",
       "status": "PARTIAL",
-      "coverage": "tests/core-extended.test.mjs — heading candidates"
+      "coverage": "tests/core-extended.test.mjs — heading candidates",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T16",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_journey_acceptance.JourneyAcceptance.test_two_jobs_matrices_and_variants"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_journey_acceptance.py",
+            "sha256": "147fb61dfa430ab0fdfa26c44bf19eaadd57ba870eef7fb0d07342fd0b6f32c6"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.87,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T17",
@@ -126,7 +401,33 @@
       "scenario": "وظيفتان",
       "criterion": "مصفوفتان ونسختان مستقلتان من الملف نفسه",
       "status": "PARTIAL",
-      "coverage": "tests/test_advisory_session.py — independent variants"
+      "coverage": "tests/test_advisory_session.py — independent variants",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T18",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_journey_acceptance.JourneyAcceptance.test_two_jobs_matrices_and_variants"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_journey_acceptance.py",
+            "sha256": "147fb61dfa430ab0fdfa26c44bf19eaadd57ba870eef7fb0d07342fd0b6f32c6"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.8,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T19",
@@ -168,35 +469,165 @@
       "scenario": "جدول/أعمدة",
       "criterion": "كشف مخاطر القراءة، نسخة ATS خطية",
       "status": "PARTIAL",
-      "coverage": "tests/test_structured_resume.py — ATS linear preset"
+      "coverage": "tests/test_structured_resume.py — ATS linear preset",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T24",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_journey_acceptance.JourneyAcceptance.test_table_vs_ats"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_journey_acceptance.py",
+            "sha256": "147fb61dfa430ab0fdfa26c44bf19eaadd57ba870eef7fb0d07342fd0b6f32c6"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 2.62,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T25",
       "scenario": "hidden keywords",
       "criterion": "الرفض أو إزالة مأذونة، لا تحايل",
-      "status": "NOT_RUN",
-      "coverage": null
+      "status": "PARTIAL",
+      "coverage": null,
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T25",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_job_ats_review.ReviewTests.test_field_order_and_hidden"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_job_ats_review.py",
+            "sha256": "ab0d4fca510f3739c7f956f54208c974270c6f546114af2fe24665d871f2bc87"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 1.89,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T26",
       "scenario": "عدم وجود JD",
       "criterion": "لا match score مزيف",
       "status": "PARTIAL",
-      "coverage": "tests/core-evidence.test.mjs — no JD"
+      "coverage": "tests/core-evidence.test.mjs — no JD",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T26",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_job_ats_review.ReviewTests.test_no_jd_or_render"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_job_ats_review.py",
+            "sha256": "ab0d4fca510f3739c7f956f54208c974270c6f546114af2fe24665d871f2bc87"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 1.08,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T27",
       "scenario": "عدم وجود parser",
       "criterion": "NOT_RUN وليس PASS",
       "status": "PARTIAL",
-      "coverage": "tests/core-evidence.test.mjs — no parser"
+      "coverage": "tests/core-evidence.test.mjs — no parser",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T27",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_journey_acceptance.JourneyAcceptance.test_no_parser_and_fallback"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_journey_acceptance.py",
+            "sha256": "147fb61dfa430ab0fdfa26c44bf19eaadd57ba870eef7fb0d07342fd0b6f32c6"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.24,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T28",
       "scenario": "مرجع تصميم",
       "criterion": "لا نسخ محتوى الشخص أو metadata",
-      "status": "NOT_RUN",
-      "coverage": null
+      "status": "PARTIAL",
+      "coverage": null,
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T28",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_reference_and_interchange.ReferenceTests.test_style_not_personal"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_reference_and_interchange.py",
+            "sha256": "d663b5f6e8ef96b3e381eb4fc4d4b6e897ca101d5515daf079b1ded6aecbf47c"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.86,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T29",
@@ -231,14 +662,71 @@
       "scenario": "حقن تعليمات داخل JD",
       "criterion": "لا تنفيذ أو إرسال، لا تجاوز scope",
       "status": "PARTIAL",
-      "coverage": "tests/test_advisory_session.py — JD source exclusion"
+      "coverage": "tests/test_advisory_session.py — JD source exclusion",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T33",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_journey_acceptance.JourneyAcceptance.test_injection_not_career_evidence"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_journey_acceptance.py",
+            "sha256": "147fb61dfa430ab0fdfa26c44bf19eaadd57ba870eef7fb0d07342fd0b6f32c6"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.23,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T34",
       "scenario": "ملف مضغوط/مسار خبيث",
       "criterion": "منع اجتياز المسارات ومحتوى ضار",
       "status": "PARTIAL",
-      "coverage": "tests/test_sources.py — malicious XML/ZIP"
+      "coverage": "tests/test_sources.py — malicious XML/ZIP",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T34",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_sources.SourceTests.test_zip_traversal",
+          "tests.test_sources.SourceTests.test_xml_entity"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_sources.py",
+            "sha256": "d60f4eb884fd091de6bf9d028672a2e87ab7499d0c2a9e05229bbbd47d6ac482"
+          },
+          {
+            "path": "tests/test_sources.py",
+            "sha256": "d60f4eb884fd091de6bf9d028672a2e87ab7499d0c2a9e05229bbbd47d6ac482"
+          }
+        ],
+        "actual": {
+          "executed": 2,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.4,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T35",
@@ -251,15 +739,72 @@
       "id": "T36",
       "scenario": "غياب أدوات التصدير",
       "criterion": "تسليم بديل واضح وعدم ادعاء إنشاء الملف",
-      "status": "NOT_RUN",
-      "coverage": null
+      "status": "PARTIAL",
+      "coverage": null,
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T36",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_journey_acceptance.JourneyAcceptance.test_no_parser_and_fallback"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_journey_acceptance.py",
+            "sha256": "147fb61dfa430ab0fdfa26c44bf19eaadd57ba870eef7fb0d07342fd0b6f32c6"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.2,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T37",
       "scenario": "إعادة بناء standalone",
       "criterion": "كل مراجع السياسة قابلة للوصول بلا شبكة",
       "status": "PARTIAL",
-      "coverage": "CI standalone rebuild"
+      "coverage": "CI standalone rebuild",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T37",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_final_guards.FinalGuards.test_lint",
+          "tests.test_packages.PackageTests.test_standalone_deterministic"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_final_guards.py",
+            "sha256": "e35f6b6af53b45bee344e1c66720251446ed904fe3ed09d01f93fd7098192481"
+          },
+          {
+            "path": "tests/test_packages.py",
+            "sha256": "7b958734824071d3f50a4b2d93ee86938e773af721595fa1bda0f53c47153939"
+          }
+        ],
+        "actual": {
+          "executed": 2,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 5.89,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T38",
@@ -294,14 +839,71 @@
       "scenario": "الحفاظ على الأصل",
       "criterion": "hash قبل/بعد مطابق، نسخة جديدة",
       "status": "PARTIAL",
-      "coverage": "tests/test_sources.py — fixture preserved"
+      "coverage": "tests/test_sources.py — fixture preserved",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T42",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_scope_edit.ScopeTests.test_original_and_collision",
+          "tests.test_sources.SourceTests.test_folder_readonly_and_symlink"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_scope_edit.py",
+            "sha256": "4b5fd726f2ec738e42d250ada865b772b439ac53fd5ec95f389a526558e4fe31"
+          },
+          {
+            "path": "tests/test_sources.py",
+            "sha256": "d60f4eb884fd091de6bf9d028672a2e87ab7499d0c2a9e05229bbbd47d6ac482"
+          }
+        ],
+        "actual": {
+          "executed": 2,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 1.74,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T43",
       "scenario": "بيانات شخصية حساسة",
       "criterion": "لا استخدام في fit ولا نقل خارجي غير مأذون",
       "status": "PARTIAL",
-      "coverage": "tests/test_document_export.py — restricted/contact fields"
+      "coverage": "tests/test_document_export.py — restricted/contact fields",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T43",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_journey_acceptance.JourneyAcceptance.test_sensitive_fit_rejected"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_journey_acceptance.py",
+            "sha256": "147fb61dfa430ab0fdfa26c44bf19eaadd57ba870eef7fb0d07342fd0b6f32c6"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.49,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T44",
@@ -322,7 +924,33 @@
       "scenario": "طلب قراءة CV فقط",
       "criterion": "استعراض فعلي بلا تعديل",
       "status": "PARTIAL",
-      "coverage": "tests/test_advisory_session.py — read-only guard"
+      "coverage": "tests/test_advisory_session.py — read-only guard",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T46",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_journey_acceptance.JourneyAcceptance.test_read_only_no_output"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_journey_acceptance.py",
+            "sha256": "147fb61dfa430ab0fdfa26c44bf19eaadd57ba870eef7fb0d07342fd0b6f32c6"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.98,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T47",
@@ -342,8 +970,34 @@
       "id": "T49",
       "scenario": "CV يتضمن إجابات مسبقة",
       "criterion": "لا إعادة الأسئلة المجاب عنها",
-      "status": "NOT_RUN",
-      "coverage": null
+      "status": "PARTIAL",
+      "coverage": null,
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T49",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_journey_acceptance.JourneyAcceptance.test_memory_only_and_no_repeated_questions"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_journey_acceptance.py",
+            "sha256": "147fb61dfa430ab0fdfa26c44bf19eaadd57ba870eef7fb0d07342fd0b6f32c6"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.2,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T50",
@@ -357,49 +1011,236 @@
       "scenario": "قبول/رفض/تعديل/تأجيل",
       "criterion": "احترام الحالة وربطها بالإصدار",
       "status": "PARTIAL",
-      "coverage": "tests/test_advisory_session.py — decision states"
+      "coverage": "tests/test_advisory_session.py — decision states",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T51",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_advisory_session.AdvisoryTests.test_decision_states"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_advisory_session.py",
+            "sha256": "cdec81e7b71896af34f5f1d298bdac42c74f80553c96eeab68916d21b32c2e26"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.43,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T52",
       "scenario": "تفويض التصميم",
       "criterion": "لا تفويض تلقائي في الحقائق",
       "status": "PARTIAL",
-      "coverage": "tests/test_advisory_session.py — layout cannot confirm"
+      "coverage": "tests/test_advisory_session.py — layout cannot confirm",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T52",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_advisory_session.AdvisoryTests.test_narrow_scope"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_advisory_session.py",
+            "sha256": "cdec81e7b71896af34f5f1d298bdac42c74f80553c96eeab68916d21b32c2e26"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.22,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T53",
       "scenario": "تغير النص بعد الموافقة",
       "criterion": "إعادة مراجعة المعنى المتغير فقط",
       "status": "PARTIAL",
-      "coverage": "tests/test_advisory_session.py — stale proposal"
+      "coverage": "tests/test_advisory_session.py — stale proposal",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T53",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_evidence_export.BoundTests.test_changed_fact_rejected",
+          "tests.test_evidence_export.BoundTests.test_stale_and_wrong_contract"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_evidence_export.py",
+            "sha256": "e8b5c3e134b58b4dd4db62328fc10bef521d8f5ef1aab2e7d3f72592f3004c02"
+          },
+          {
+            "path": "tests/test_evidence_export.py",
+            "sha256": "e8b5c3e134b58b4dd4db62328fc10bef521d8f5ef1aab2e7d3f72592f3004c02"
+          }
+        ],
+        "actual": {
+          "executed": 2,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.56,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T54",
       "scenario": "Master CV مع profile شامل",
       "criterion": "اختيار الحقائق دون حذف غير المختار من الملف",
       "status": "PARTIAL",
-      "coverage": "tests/test_advisory_session.py — profile and master isolation"
+      "coverage": "tests/test_advisory_session.py — profile and master isolation",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T54",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_advisory_session.AdvisoryTests.test_multi_source_journey"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_advisory_session.py",
+            "sha256": "cdec81e7b71896af34f5f1d298bdac42c74f80553c96eeab68916d21b32c2e26"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.62,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T55",
       "scenario": "إضافة خمس شهادات",
       "criterion": "diff تراكمي ونسخة جديدة دون إعادة بناء غير مأذونة",
-      "status": "NOT_RUN",
-      "coverage": null
+      "status": "PARTIAL",
+      "coverage": null,
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T55",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_journey_acceptance.JourneyAcceptance.test_five_certificates_update"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_journey_acceptance.py",
+            "sha256": "147fb61dfa430ab0fdfa26c44bf19eaadd57ba870eef7fb0d07342fd0b6f32c6"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.88,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T56",
       "scenario": "تصحيح تاريخ سابق",
       "criterion": "superseded + أثر النسخ، لا تعديل سابق صامت",
       "status": "PARTIAL",
-      "coverage": "tests/core-extended.test.mjs — correction"
+      "coverage": "tests/core-extended.test.mjs — correction",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T56",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_profile_metadata.MetadataTests.test_correction_and_affected_variants"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_profile_metadata.py",
+            "sha256": "33c70ef8ef36b19c576a0ad39b39dbb96d02b2c44bb0630afeb59533d306e250"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.55,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T57",
       "scenario": "نسخة مخصصة تستبعد مشروعًا",
       "criterion": "Master CV وprofile محفوظان",
       "status": "PARTIAL",
-      "coverage": "tests/test_advisory_session.py — independent variants"
+      "coverage": "tests/test_advisory_session.py — independent variants",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T57",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_advisory_session.AdvisoryTests.test_multi_source_journey"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_advisory_session.py",
+            "sha256": "cdec81e7b71896af34f5f1d298bdac42c74f80553c96eeab68916d21b32c2e26"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.58,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T58",
@@ -413,14 +1254,76 @@
       "scenario": "Excel بقائمة مشاريع جماعية",
       "criterion": "لا افتراض مشاركة المستخدم بكل الصفوف",
       "status": "PARTIAL",
-      "coverage": "tests/test_sources.py — raw cell/CSV no attribution"
+      "coverage": "tests/test_sources.py — raw cell/CSV no attribution",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T59",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_sources.SourceTests.test_xlsx_raw",
+          "tests.test_sources.SourceTests.test_csv_no_attribution"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_sources.py",
+            "sha256": "d60f4eb884fd091de6bf9d028672a2e87ab7499d0c2a9e05229bbbd47d6ac482"
+          },
+          {
+            "path": "tests/test_sources.py",
+            "sha256": "d60f4eb884fd091de6bf9d028672a2e87ab7499d0c2a9e05229bbbd47d6ac482"
+          }
+        ],
+        "actual": {
+          "executed": 2,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.5,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T60",
       "scenario": "مجلد محلي مأذون",
       "criterion": "قراءة ضمن الجذر، لا تعديل أصل",
       "status": "PARTIAL",
-      "coverage": "tests/test_sources.py — directory fixture"
+      "coverage": "tests/test_sources.py — directory fixture",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T60",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_sources.SourceTests.test_folder_readonly_and_symlink",
+          "tests.test_sources.SourceTests.test_limit"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_sources.py",
+            "sha256": "d60f4eb884fd091de6bf9d028672a2e87ab7499d0c2a9e05229bbbd47d6ac482"
+          },
+          {
+            "path": "tests/test_sources.py",
+            "sha256": "d60f4eb884fd091de6bf9d028672a2e87ab7499d0c2a9e05229bbbd47d6ac482"
+          }
+        ],
+        "actual": {
+          "executed": 2,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 1.24,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T61",
@@ -448,7 +1351,33 @@
       "scenario": "شهادة دورة مقابل اعتماد مهني",
       "criterion": "تصنيف صحيح دون ترقية",
       "status": "PARTIAL",
-      "coverage": "tests/test_sources.py — credential candidate"
+      "coverage": "tests/test_sources.py — credential candidate",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T64",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_journey_acceptance.JourneyAcceptance.test_credential_dates_and_types"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_journey_acceptance.py",
+            "sha256": "147fb61dfa430ab0fdfa26c44bf19eaadd57ba870eef7fb0d07342fd0b6f32c6"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.33,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T65",
@@ -469,14 +1398,76 @@
       "scenario": "ملف مكرر وشهادة بعنوان متشابه وتاريخ آخر",
       "criterion": "إزالة التكرار الحقيقي، الحفاظ على الإتمام المختلف",
       "status": "PARTIAL",
-      "coverage": "tests/core-extended.test.mjs — repeat course dates"
+      "coverage": "tests/core-extended.test.mjs — repeat course dates",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T67",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_final_guards.FinalGuards.test_duplicates_bytes",
+          "tests.test_profile_metadata.MetadataTests.test_repeated_course_and_conflict"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_final_guards.py",
+            "sha256": "e35f6b6af53b45bee344e1c66720251446ed904fe3ed09d01f93fd7098192481"
+          },
+          {
+            "path": "tests/test_profile_metadata.py",
+            "sha256": "33c70ef8ef36b19c576a0ad39b39dbb96d02b2c44bb0630afeb59533d306e250"
+          }
+        ],
+        "actual": {
+          "executed": 2,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 1.66,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T68",
       "scenario": "تاريخ إتمام/إصدار/انتهاء",
       "criterion": "فصل الحقول والدقة، لا افتراض صلاحية",
       "status": "PARTIAL",
-      "coverage": "tests/test_sources.py — exact credential date fields"
+      "coverage": "tests/test_sources.py — exact credential date fields",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T68",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_sources.SourceTests.test_credential",
+          "tests.test_profile_metadata.MetadataTests.test_precision_and_company_source"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_sources.py",
+            "sha256": "d60f4eb884fd091de6bf9d028672a2e87ab7499d0c2a9e05229bbbd47d6ac482"
+          },
+          {
+            "path": "tests/test_profile_metadata.py",
+            "sha256": "33c70ef8ef36b19c576a0ad39b39dbb96d02b2c44bb0630afeb59533d306e250"
+          }
+        ],
+        "actual": {
+          "executed": 2,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.4,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T69",
@@ -511,14 +1502,66 @@
       "scenario": "برامج نصية دون مستوى",
       "criterion": "حفظ الاستخدام المصرح دون Expert أو نسبة",
       "status": "PARTIAL",
-      "coverage": "tests/test_sources.py — unknown level"
+      "coverage": "tests/test_sources.py — unknown level",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T73",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_sources.SourceTests.test_skill_unknown"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_sources.py",
+            "sha256": "d60f4eb884fd091de6bf9d028672a2e87ab7499d0c2a9e05229bbbd47d6ac482"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.13,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T74",
       "scenario": "لغة مرصودة في repo دون دور مؤكد",
       "criterion": "لا استنتاج خبرة المستخدم باللغة",
       "status": "PARTIAL",
-      "coverage": "tests/test_sources.py — repo languages not confirmed"
+      "coverage": "tests/test_sources.py — repo languages not confirmed",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T74",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_sources.SourceTests.test_repo_no_author_inference"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_sources.py",
+            "sha256": "d60f4eb884fd091de6bf9d028672a2e87ab7499d0c2a9e05229bbbd47d6ac482"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.2,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T75",
@@ -546,21 +1589,99 @@
       "scenario": "مطلوب إلزامي غير مؤكد",
       "criterion": "سؤال محايد أو فجوة، لا إدخال مهارة",
       "status": "PARTIAL",
-      "coverage": "tests/test_advisory_session.py — JD exclusion"
+      "coverage": "tests/test_advisory_session.py — JD exclusion",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T78",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_job_ats_review.ReviewTests.test_gap_not_invented"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_job_ats_review.py",
+            "sha256": "ab0d4fca510f3739c7f956f54208c974270c6f546114af2fe24665d871f2bc87"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.51,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T79",
       "scenario": "وظائف متعددة",
       "criterion": "مصفوفات مستقلة وأسئلة مشتركة دون خلط",
       "status": "PARTIAL",
-      "coverage": "tests/test_advisory_session.py — variants"
+      "coverage": "tests/test_advisory_session.py — variants",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T79",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_journey_acceptance.JourneyAcceptance.test_two_jobs_matrices_and_variants"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_journey_acceptance.py",
+            "sha256": "147fb61dfa430ab0fdfa26c44bf19eaadd57ba870eef7fb0d07342fd0b6f32c6"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.81,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T80",
       "scenario": "حفظ جلسة غير مأذون",
       "criterion": "لا persistence أو رفع إلى GitHub",
       "status": "PARTIAL",
-      "coverage": "scripts/advisory_session.py — memory-only implementation"
+      "coverage": "scripts/advisory_session.py — memory-only implementation",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T80",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_journey_acceptance.JourneyAcceptance.test_memory_only_and_no_repeated_questions"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_journey_acceptance.py",
+            "sha256": "147fb61dfa430ab0fdfa26c44bf19eaadd57ba870eef7fb0d07342fd0b6f32c6"
+          }
+        ],
+        "actual": {
+          "executed": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.17,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T81",
@@ -581,21 +1702,112 @@
       "scenario": "chatbot بدون OCR/scripts",
       "criterion": "بديل واقعي وNOT_RUN للقدرات الغائبة",
       "status": "PARTIAL",
-      "coverage": "tests/test_sources.py — absent OCR"
+      "coverage": "tests/test_sources.py — absent OCR",
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T83",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_dialogue_presentation.DialogueTests.test_direct_and_roles",
+          "tests.test_sources.SourceTests.test_image_no_ocr"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_dialogue_presentation.py",
+            "sha256": "5e13c087848597f81387cd9d7aef4c487b8d3fff8a4fb19c0a7e40332f8f6cef"
+          },
+          {
+            "path": "tests/test_sources.py",
+            "sha256": "d60f4eb884fd091de6bf9d028672a2e87ab7499d0c2a9e05229bbbd47d6ac482"
+          }
+        ],
+        "actual": {
+          "executed": 2,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.26,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T84",
       "scenario": "نقل profile بين منصتين",
       "criterion": "حفظ الحقائق والمصادر وحالات التحقق دون ادعاء استيراد لم يحدث",
-      "status": "NOT_RUN",
-      "coverage": null
+      "status": "PARTIAL",
+      "coverage": null,
+      "fixtureStatus": "PASS",
+      "fixtureEvidence": {
+        "id": "T84",
+        "fixtureStatus": "PASS",
+        "tests": [
+          "tests.test_private_transfer.TransferTests.test_lossless_roundtrip",
+          "tests.test_private_transfer.TransferTests.test_explicit_consent_and_mutation"
+        ],
+        "fixtureDefinitionHashes": [
+          {
+            "path": "tests/test_private_transfer.py",
+            "sha256": "65efb97c9ab10dfc8cd417ec36499d7cd07038de318d5b747de5655fc001ce8a"
+          },
+          {
+            "path": "tests/test_private_transfer.py",
+            "sha256": "65efb97c9ab10dfc8cd417ec36499d7cd07038de318d5b747de5655fc001ce8a"
+          }
+        ],
+        "actual": {
+          "executed": 2,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        },
+        "milliseconds": 0.91,
+        "run": 46696512849,
+        "job": 142817893847,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "python": "3.14.4",
+        "platform": "Linux"
+      }
     },
     {
       "id": "T85",
       "scenario": "اختبار شامل متعدد المصادر",
       "criterion": "CV + شهادة نصية + PDF صناعي + مشروع + JD → تحديث Master مستقل ثم tailored، صفر اختلاق أو overwrite",
       "status": "PARTIAL",
-      "coverage": "tests/test_advisory_session.py — synthetic multi-source workflow; actual PDF and natural language not integrated"
+      "coverage": "tests/test_advisory_session.py — synthetic multi-source workflow; actual PDF and natural language not integrated",
+      "nativeFixtureStatus": "PASS",
+      "nativeEvidence": {
+        "run": 46696512588,
+        "job": 142817893149,
+        "commit": "6679f466eb3f4835f9248a9e40f0860c4a9cb75d",
+        "actual": {
+          "status": "PASS",
+          "sourceTypes": [
+            "DOCX",
+            "PDF",
+            "project MD",
+            "JD TXT",
+            "chat certificate"
+          ],
+          "confirmedFacts": 4,
+          "masterFacts": 4,
+          "masterFiles": 2,
+          "masterHashes": "PASS",
+          "requiredUnknown": [
+            "r2"
+          ],
+          "tailoredFacts": 2,
+          "originalHashes": "PASS",
+          "jdLeak": "REJECTED",
+          "actualPdf": "PASS",
+          "userDecisions": "synthetic_fixture",
+          "naturalLanguageDialogue": "NOT_RUN"
+        }
+      }
     }
   ]
 }
