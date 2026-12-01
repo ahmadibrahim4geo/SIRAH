@@ -10,3 +10,5 @@ Optional after core; use same approved evidence and scope; no fabricated claims,
 
 ## Output and stop conditions
 Return actual source coverage, relevant claim IDs/locators, proposed or approved outputs, unresolved issues and PASS/PARTIAL/BLOCKED/NOT_RUN as applicable. No changes outside scope, no private data publication. If a required tool or confirmation is unavailable, stop that operation and give a truthful alternative.
+
+Use ../../scripts/companions.py for reviewed exact claim outlines; final wording still requires semantic review. See ../../docs/PRIVATE_TRANSFER_AND_COMPANIONS.md. Never publish or send automatically.

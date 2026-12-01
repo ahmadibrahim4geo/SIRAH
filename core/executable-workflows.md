@@ -21,3 +21,6 @@ For proofread, edit_selected and format_only, use scripts.scope_edit with an exa
 
 ## Reviewed fit and ATS
 Use scripts.job_review.review_job and matrix with exact authorized JD quotations and reviewed candidate evidence. Use scripts.ats_review.audit on each actual DOCX/PDF separately with the expected field inventory. Read docs/JOB_AND_ATS_REVIEW.md; no composite score, no unsupported match, no visual PASS without rendering.
+
+## Private transfer and companion work
+Read docs/PRIVATE_TRANSFER_AND_COMPANIONS.md. Use explicit private pack/unpack only when requested; never claim encryption or actual host import. For companion requests start from reviewed exact claim outlines and apply the language/integrity review before producing prose. No automatic publication or sending.

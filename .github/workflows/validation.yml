@@ -13,6 +13,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Tracked privacy guard
+        run: python -m scripts.privacy_scan
       - name: Runtime versions
         run: |
           python --version
@@ -32,3 +34,4 @@ jobs:
           python scripts/build_packages.py "$d" full
           python scripts/build_packages.py "$d" agent-skill
           (cd "$d" && sha256sum -c *.sha256)
+          python -m scripts.privacy_scan --zip "$d"/*.zip
