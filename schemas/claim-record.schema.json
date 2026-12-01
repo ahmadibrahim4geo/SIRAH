@@ -155,6 +155,36 @@
           "pattern": "\\S"
         }
       }
+    },
+    "recordKey": {
+      "type": "string",
+      "minLength": 1
+    },
+    "date": {
+      "type": "string"
+    },
+    "datePrecision": {
+      "enum": [
+        "year",
+        "month",
+        "day",
+        "ongoing"
+      ]
+    },
+    "unit": {
+      "type": "string"
+    },
+    "sensitivity": {
+      "enum": [
+        "normal",
+        "contact",
+        "private",
+        "restricted",
+        "sensitive"
+      ]
+    },
+    "category": {
+      "type": "string"
     }
   },
   "additionalProperties": true,

@@ -17,7 +17,7 @@ def validate_evidence(profile,ids,sources):
         if not f.get("evidenceRefs"):raise ValueError("missing exact references")
         for ref in f["evidenceRefs"]:
             s=mapping.get(ref["sourceId"])
-            if not s or s.get("ownerConsent") is not True or s.get("accessStatus")!="READ" or s.get("type") in {"jd","design_reference"} or s.get("hashVersion")!="2":
+            if not s or s.get("ownerConsent") is not True or s.get("accessStatus")!="READ" or s.get("type") in {"jd","design_reference","company"} or s.get("hashVersion")!="2":
                 raise PermissionError("unavailable or prohibited evidence")
             if s.get("contentHash")!=ref["sourceHash"] or source_digest(s)!=s["contentHash"]:raise ValueError("changed evidence")
             if not any(x.get("locator")==ref["locator"] and ref["quote"].strip() and ref["quote"] in x.get("text","") for x in s["segments"]):raise ValueError("quote does not resolve")

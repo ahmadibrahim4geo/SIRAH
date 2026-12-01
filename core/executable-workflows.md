@@ -30,3 +30,6 @@ Read docs/DIALOGUE_AND_WORDING.md. Use dialogue_router.route/questions after act
 
 ## Reference and interchange
 For authorized DOCX design references, use scripts.reference_style.analyze_reference; it returns observed tokens only, not career facts. JSON Resume intake via adapters.json_resume_adapter.ingest yields pending field locators and preserves unknown extension data privately. See docs/REFERENCE_AND_INTERCHANGE.md. No automatic reuse of private raw data.
+
+## Incremental records
+For explicit date precision, sensitivity, record identity, diff and correction in the Python ledger, read docs/PROFILE_UPDATE.md. Use compare_updates before update_profile; correct_profile is a separate explicit confirmed correction. Company research is contextual and must not be used as candidate fact evidence.

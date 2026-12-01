@@ -11,7 +11,7 @@ def run():
     rows=[]
     with tempfile.TemporaryDirectory() as td:
         d=Path(td)
-        for locale,variant,n in [("en","classic-original",6),("ar","classic-original",6),("en","classic-extended",55)]:
+        for locale,variant,n in [("en","classic-original",6),("ar","classic-original",6),("ar","classic-ats",6),("en","classic-extended",55)]:
             stem=locale+"-"+variant
             ar=locale=="ar"
             claims=[fact("name","مرشح تجريبي" if ar else "Synthetic Candidate","name"),fact("headline","أخصائي نظم معلومات جغرافية" if ar else "GIS Specialist","headline"),fact("web","https://example.invalid/maps","website"),fact("summary","استخدام QGIS لإنتاج الخرائط في 2025." if ar else "Used QGIS for mapping in 2025.")]
@@ -30,10 +30,10 @@ def run():
             count=int(re.search(r"^Pages:\s+(\d+)",info,re.M).group(1))
             assert len(pages)==count and count<=4
             if n>30:assert count>=2
-            subprocess.run(["pdftoppm","-scale-to","1100","-png",str(pdf),str(d/(stem+"-page"))],check=True,capture_output=True,timeout=60)
+            subprocess.run(["pdftoppm","-scale-to","900","-png",str(pdf),str(d/(stem+"-page"))],check=True,capture_output=True,timeout=60)
             images=sorted(d.glob(stem+"-page-*.png"))
             assert len(images)==count
-            rows.append({"fixture":stem,"pages":count,"nonemptyPages":True,"orderedPresence":report["checks"]["pdf"]["extraction"]["orderedPresence"],"linkTargets":report["checks"]["linkTargets"],"visualReview":"PENDING"})
+            rows.append({"fixture":stem,"pages":count,"nonemptyPages":True,"orderedPresence":report["checks"]["pdf"]["extraction"]["orderedPresence"],"missingEntryIndices":report["checks"]["pdf"]["extraction"]["missingEntryIndices"],"outOfOrderIndices":report["checks"]["pdf"]["extraction"]["outOfOrderIndices"],"linkTargets":report["checks"]["linkTargets"],"visualReview":"PENDING"})
             for i,img in enumerate(images,1):
                 raw=img.read_bytes()
                 if len(raw)<=220000:print("VISUAL_PREVIEW "+stem+" "+str(i)+" "+base64.b64encode(raw).decode("ascii"))
