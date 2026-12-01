@@ -17,7 +17,8 @@
         "chat:1"
       ],
       "verificationStatus": "user_confirmed",
-      "semanticReview": true
+      "semanticReview": true,
+      "schemaVersion": "1.0"
     }
   ]
 }

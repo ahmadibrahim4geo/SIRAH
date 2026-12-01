@@ -16,7 +16,48 @@
       "type": "string"
     },
     "requirements": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "priority",
+          "sourceSpan"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "priority": {
+            "enum": [
+              "required",
+              "preferred",
+              "optional",
+              "inferred",
+              "unclear"
+            ]
+          },
+          "sourceSpan": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "reviewStatus": {
+            "enum": [
+              "pending",
+              "reviewed"
+            ]
+          }
+        }
+      }
     },
     "schemaVersion": {
       "const": "1.0"

@@ -20,22 +20,48 @@
       "type": "string"
     },
     "allowedOperations": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
     },
     "forbiddenOperations": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
     },
     "sourceIds": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
     },
     "outputLocale": {
       "type": "string"
     },
     "executionMode": {
-      "type": "string"
+      "enum": [
+        "ADVISE_ONLY",
+        "EXECUTE_LOCAL",
+        "EXECUTE_AUTHORIZED_REMOTE",
+        "HYBRID"
+      ]
     },
     "schemaVersion": {
       "const": "1.0"
+    },
+    "persistenceConsent": {
+      "type": "boolean"
     }
   },
   "additionalProperties": true

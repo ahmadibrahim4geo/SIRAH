@@ -20,7 +20,205 @@
       "type": "string"
     },
     "claims": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "schemaVersion",
+          "claimId",
+          "subjectId",
+          "predicate",
+          "value",
+          "originalText",
+          "sourceIds",
+          "verificationStatus"
+        ],
+        "properties": {
+          "claimId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "subjectId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "predicate": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "value": {},
+          "originalText": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "verificationStatus": {
+            "type": "string",
+            "enum": [
+              "user_confirmed",
+              "document_verified",
+              "derived",
+              "extracted_pending",
+              "conflicting",
+              "unknown",
+              "unsupported",
+              "suggested"
+            ]
+          },
+          "schemaVersion": {
+            "const": "1.0"
+          },
+          "locators": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
+          },
+          "semanticReview": {
+            "type": "boolean"
+          },
+          "supersededBy": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "supersedes": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "sourceId",
+                "locator",
+                "quote",
+                "sourceHash"
+              ],
+              "properties": {
+                "sourceId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "sourceHash": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            }
+          },
+          "confirmation": {
+            "type": "object",
+            "required": [
+              "decisionId",
+              "inputHash",
+              "factHash",
+              "taskId",
+              "contractHash",
+              "profileVersion"
+            ],
+            "properties": {
+              "decisionId": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "inputHash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "factHash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "taskId": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "contractHash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "profileVersion": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          }
+        },
+        "additionalProperties": true,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "verificationStatus": {
+                  "enum": [
+                    "user_confirmed",
+                    "document_verified",
+                    "derived"
+                  ]
+                }
+              },
+              "required": [
+                "verificationStatus"
+              ]
+            },
+            "then": {
+              "required": [
+                "locators",
+                "semanticReview"
+              ],
+              "properties": {
+                "locators": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "uniqueItems": true,
+                  "minItems": 1
+                },
+                "semanticReview": {
+                  "const": true
+                }
+              }
+            }
+          }
+        ]
+      }
     },
     "schemaVersion": {
       "const": "1.0"

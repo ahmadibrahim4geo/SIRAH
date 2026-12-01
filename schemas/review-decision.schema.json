@@ -22,7 +22,8 @@
       "type": "string"
     },
     "inputHash": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
     },
     "scope": {
       "type": "string"
@@ -39,6 +40,12 @@
     },
     "schemaVersion": {
       "const": "1.0"
+    },
+    "factConfirmed": {
+      "type": "boolean"
+    },
+    "semanticReviewed": {
+      "type": "boolean"
     }
   },
   "additionalProperties": true

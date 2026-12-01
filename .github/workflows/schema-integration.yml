@@ -1,0 +1,29 @@
+name: SIRAH offline schema integration
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'schemas/**'
+      - 'scripts/schema_validation.py'
+      - 'scripts/advisory_session.py'
+      - 'tests/schema_integration.py'
+      - '.github/workflows/schema-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  schema:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install optional validator in disposable CI
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-jsonschema
+          dpkg-query -W python3-jsonschema
+          test -r /usr/share/doc/python3-jsonschema/copyright
+      - name: Validate all schemas and representative records
+        run: /usr/bin/python3 -m tests.schema_integration
