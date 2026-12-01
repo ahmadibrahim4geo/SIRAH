@@ -52,10 +52,10 @@ def layout(profile,spec):
             is_contact=fact.get("predicate") in CONTACT_PREDICATES or fact.get("sensitivity") in {"contact","private","restricted","sensitive"}
             if is_contact and not contact:
                 raise PermissionError("private/contact field outside opted-in contact header")
-            if contact and fact.get("predicate") not in CONTACT_PREDICATES:
-                raise ValueError("contact header accepts contact predicates only")
             if contact and fact.get("sensitivity") in {"restricted","sensitive"}:
                 raise PermissionError("restricted identity data not allowed")
+            if contact and fact.get("predicate") not in CONTACT_PREDICATES:
+                raise ValueError("contact header accepts contact predicates only")
         return rows
     header=[]
     if name:header.extend(selected([name]))

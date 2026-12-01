@@ -11,3 +11,6 @@ New Python source adapters, conservative credential candidates, opt-in GitHub sn
 - [Actions run 46678404019](https://github.com/ahmadibrahim4geo/SIRAH/actions/runs/46678404019), job 142752618573: SUCCESS; Python 3.14.4, Node 24.22.3.
 - Actual 22 Python unittest cases passed, 14 Node test cases passed; zero failures shown. Standalone rebuild diff and both temporary ZIP SHA-256 checks passed. These are synthetic deterministic tests, not all 85 acceptance scenarios.
 - Real native Word/PDF visual review, actual OCR/PDF extraction and live GitHub network path, multi-platform smoke tests, semantic evaluation and full hostile input sandbox audit NOT_RUN. No production certification.
+
+### Structured-template regression
+[Run 46679397311](https://github.com/ahmadibrahim4geo/SIRAH/actions/runs/46679397311) found one exception-type mismatch in `test_contact_optin`; the restricted field was rejected but with ValueError instead of PermissionError. Adjusted priority of restricted-data check, added linear-export contact consent regression. Re-run required; prior failure retained here.

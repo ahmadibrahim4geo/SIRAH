@@ -74,7 +74,7 @@ def _write_new(directory,name,data):
     with dest.open("xb") as f:
         f.write(data)
     return dest
-def export(profile,selection,directory,*,authorized=False,stem="resume-v1",locale="en",style="classic",formats=("docx","html","txt","md"),allow_local_pdf=False):
+def export(profile,selection,directory,*,authorized=False,stem="resume-v1",locale="en",style="classic",formats=("docx","html","txt","md"),allow_local_pdf=False,include_contact=False):
     if not authorized: raise PermissionError("explicit export authorization required")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,60}",stem): raise ValueError("unsafe stem")
     if len(set(formats))!=len(formats) or set(formats)-{"docx","html","txt","md","json","pdf"}:
@@ -84,6 +84,13 @@ def export(profile,selection,directory,*,authorized=False,stem="resume-v1",local
     if not directory.is_dir() or directory.is_relative_to(REPO): raise ValueError("private directory outside repository required")
     entries=select(profile,selection)
     if not entries: raise ValueError("no approved claims")
+    contact_predicates={"email","phone","location","website","portfolio_url","linkedin_url","github_url","contact"}
+    for c in profile["claims"]:
+        if c["claimId"] not in selection: continue
+        is_contact=c.get("predicate") in contact_predicates
+        if c.get("sensitivity") in {"restricted","sensitive"} or c.get("sensitivity") in {"private","contact"} and not is_contact:
+            raise PermissionError("restricted/private non-contact fields not allowed")
+        if is_contact and include_contact is not True: raise PermissionError("contact inclusion requires explicit consent")
     text=_label(locale)+"\n\n"+"\n\n".join(e["text"] for e in entries)+"\n"
     docx=make_docx(entries,locale,style)
     # XML-level comparison including line breaks; this is not native rendering.

@@ -33,4 +33,12 @@ class ExportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             r=export({"claims":[{**C,"originalText":"A\nB\tC"}]},["c1"],td,authorized=True,formats=("docx",))
             self.assertEqual(r["checks"]["docxXmlRoundtrip"],"PASS")
+    def test_contact_privacy(self):
+        with tempfile.TemporaryDirectory() as td:
+            cp={"claims":[{**C,"predicate":"email","originalText":"person@example.invalid","sensitivity":"contact"}]}
+            with self.assertRaises(PermissionError):export(cp,["c1"],td,authorized=True,formats=("txt",))
+            r=export(cp,["c1"],td,authorized=True,include_contact=True,formats=("txt",))
+            self.assertEqual(len(r["files"]),1)
+            restricted={"claims":[{**C,"predicate":"identity","sensitivity":"restricted"}]}
+            with self.assertRaises(PermissionError):export(restricted,["c1"],td,authorized=True,include_contact=True,stem="restricted")
 if __name__=="__main__":unittest.main()
