@@ -7,6 +7,7 @@ on:
       - 'adapters/**'
       - 'tests/native_integration.py'
       - 'tests/multisource_integration.py'
+      - 'tests/visual_fixtures.py'
       - '.github/workflows/native-integration.yml'
   workflow_dispatch:
 permissions:
@@ -33,3 +34,6 @@ jobs:
 
       - name: Execute actual multi-source synthetic journey
         run: /usr/bin/python3 -m tests.multisource_integration
+
+      - name: Render synthetic classic and extended fixtures
+        run: /usr/bin/python3 -m tests.visual_fixtures

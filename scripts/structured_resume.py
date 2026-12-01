@@ -3,7 +3,7 @@ Content must already be reviewed; layout never rewrites claims.
 No source CV, contact data, or private metadata in template files.
 """
 from pathlib import Path
-import html,io,json,re,zipfile
+import html,io,json,re,zipfile,urllib.parse
 import xml.etree.ElementTree as ET
 from scripts.document_export import select,_write_new,_rtl
 W="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
@@ -23,6 +23,20 @@ LABELS={
 "portfolio":("Portfolio","نماذج الأعمال"),
 }
 CONTACT_PREDICATES={"email","phone","location","website","portfolio_url","linkedin_url","github_url","contact"}
+R="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+REL="http://schemas.openxmlformats.org/package/2006/relationships"
+def _safe_link(text,predicate):
+    # Exact reviewed URL/contact only. No inferred link, credential, redirect or fetch.
+    if any(ch.isspace() or ord(ch)<32 or ch in "\\<>" for ch in text):return None
+    if predicate=="email":
+        return "mailto:"+text if re.fullmatch(r"[A-Za-z0-9.!#$%&'*+/=?^_~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,63}",text) else None
+    if predicate not in {"website","portfolio_url","linkedin_url","github_url"}:return None
+    try:
+        u=urllib.parse.urlsplit(text)
+        if u.scheme not in {"https","http"} or not u.hostname or u.username or u.password:return None
+        _=u.port
+    except ValueError:return None
+    return text
 PRESETS={
 "classic-original":{"table":True,"color":"1F4E79","rule":"D9E2F3","fill":"F8FAFC"},
 "classic-ats":{"table":False,"color":"1F4E79","rule":"D9E2F3","fill":"FFFFFF"},
@@ -61,6 +75,9 @@ def layout(profile,spec):
     if name:header.extend(selected([name]))
     if headline:header.extend(selected([headline]))
     contact_rows=selected(contacts,contact=True)
+    for row in contact_rows:
+        url=_safe_link(row["text"],claims[row["claimId"]].get("predicate"))
+        if url:row["href"]=url
     all_ids=[r["claimId"] for r in header+contact_rows]
     groups=[]; seen=set()
     for sec in spec.get("sections",[]):
@@ -95,12 +112,14 @@ def _heading_name(v):return "السيرة الذاتية" if v["rtl"] else "Curr
 def _header_texts(v):return [x["text"] for x in v["header"]] or [_heading_name(v)]
 def _all_texts(v):
     return _header_texts(v)+[x["text"] for x in v["contacts"]]+[s for g in v["sections"] for s in [g["label"],*[e["text"] for e in g["entries"]]]]
-def _p(text,v,style=None):
+def _p(text,v,style=None,link_id=None):
     rtl=v["rtl"]
     ppr=(f'<w:pStyle w:val="{style}"/>' if style else "")+("<w:bidi/>" if rtl else "")
-    rpr="<w:rtl/>" if rtl else ""
+    rpr=('<w:rtl w:val="0"/><w:color w:val="1F4E79"/><w:u w:val="single"/>' if link_id else "<w:rtl/>" if rtl else "")
     textxml="".join("<w:br/>" if t=="\n" else "<w:tab/>" if t=="\t" else '<w:t xml:space="preserve">'+_escape(t)+'</w:t>' for t in re.split(r"(\n|\t)",text.replace("\r\n","\n").replace("\r","\n")) if t)
-    return f"<w:p><w:pPr>{ppr}</w:pPr><w:r><w:rPr>{rpr}</w:rPr>{textxml}</w:r></w:p>"
+    run=f"<w:r><w:rPr>{rpr}</w:rPr>{textxml}</w:r>"
+    if link_id:run=f'<w:hyperlink r:id="{link_id}">{run}</w:hyperlink>'
+    return f"<w:p><w:pPr>{ppr}</w:pPr>{run}</w:p>"
 def _styles(v):
     f=_escape(v["font"]);p=int(v["fontPt"]*2);c=v["colors"]["color"];r=v["colors"]["rule"]
     return f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -128,18 +147,25 @@ def _grid(rows,v):
 def docx(v):
     header=_header_texts(v)
     body="".join(_p(t,v,"Title" if i==0 else "Subtitle") for i,t in enumerate(header))
-    body+="".join(_p(e["text"],v,"Contact") for e in v["contacts"])
+    relationships=[]
+    for e in v["contacts"]:
+        rid=None
+        if e.get("href"):
+            rid="rId"+str(len(relationships)+2)
+            relationships.append((rid,e["href"]))
+        body+=_p(e["text"],v,"Contact",rid)
     for g in v["sections"]:
         body+=_p(g["label"],v,"Heading1")
         if g["key"]=="expertise" and v["expertiseGrid"]:body+=_grid(g["entries"],v)
         else:body+="".join(_p(e["text"],v) for e in g["entries"])
     dims=(11906,16838) if v["page"]=="A4" else (12240,15840);m=round(v["marginCm"]*1440/2.54)
     body+=f'<w:sectPr><w:pgSz w:w="{dims[0]}" w:h="{dims[1]}"/><w:pgMar w:top="{m}" w:right="{m}" w:bottom="{m}" w:left="{m}" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr>'
+    rel_xml="".join(f'<Relationship Id="{rid}" Type="{R}/hyperlink" Target="{_escape(href)}" TargetMode="External"/>' for rid,href in relationships)
     parts={
       "[Content_Types].xml":'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>',
       "_rels/.rels":'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
-      "word/_rels/document.xml.rels":'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
-      "word/document.xml":f'<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="{W}"><w:body>{body}</w:body></w:document>',
+      "word/_rels/document.xml.rels":'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'+rel_xml+'</Relationships>',
+      "word/document.xml":f'<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="{W}" xmlns:r="{R}"><w:body>{body}</w:body></w:document>',
       "word/styles.xml":_styles(v)}
     b=io.BytesIO()
     with zipfile.ZipFile(b,"w",compression=zipfile.ZIP_DEFLATED) as z:
@@ -149,7 +175,7 @@ def html_doc(v):
     e=_escape;d="rtl" if v["rtl"] else "ltr";c=v["colors"]
     header=_header_texts(v)
     h="<h1>"+e(header[0])+"</h1>"+"".join("<p class=\"headline\">"+e(t)+"</p>" for t in header[1:])
-    h+="".join("<p class=\"contact\">"+e(x["text"])+"</p>" for x in v["contacts"])
+    h+="".join('<p class="contact">'+('<a dir="ltr" rel="noreferrer noopener" href="'+e(x["href"])+'">'+e(x["text"])+'</a>' if x.get("href") else e(x["text"]))+"</p>" for x in v["contacts"])
     sections=[]
     for g in v["sections"]:
         grid=" class=\"grid\"" if g["key"]=="expertise" and v["expertiseGrid"] else ""
@@ -159,15 +185,19 @@ def html_doc(v):
 def verify_docx(data,v):
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         root=ET.fromstring(z.read("word/document.xml"))
+        rels=ET.fromstring(z.read("word/_rels/document.xml.rels"))
     actual=[]
     for p in root.iter(NS+"p"):
         t="".join((n.text or "") if n.tag==NS+"t" else "\n" if n.tag==NS+"br" else "\t" if n.tag==NS+"tab" else "" for n in p.iter())
         if t:actual.append(t)
     expected=[t.replace("\r\n","\n").replace("\r","\n") for t in _all_texts(v)]
     if actual!=expected:raise ValueError("structured DOCX text/order mismatch")
+    targets={x.get("Id"):x.get("Target") for x in rels if x.get("Type")==R+"/hyperlink" and x.get("TargetMode")=="External"}
+    actual_links=[targets.get(x.get("{"+R+"}id")) for x in root.iter(NS+"hyperlink")]
+    if actual_links!=[x["href"] for x in v["contacts"] if x.get("href")]:raise ValueError("link target mismatch")
     table_count=len(list(root.iter(NS+"tbl")))
     if not v["expertiseGrid"] and table_count:raise ValueError("unexpected table in linear template")
-    return {"textOrder":"PASS","tableCount":table_count,"nativeVisualReview":"NOT_RUN","commercialATS":"NOT_RUN"}
+    return {"textOrder":"PASS","tableCount":table_count,"linkTargets":"PASS","nativeVisualReview":"NOT_RUN","commercialATS":"NOT_RUN"}
 def export_structured(profile,spec,directory,*,authorized=False,stem="resume-v1",formats=("docx","html","txt","md","json"),allow_local_pdf=False):
     if not authorized:raise PermissionError("explicit export authorization required")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,60}",stem):raise ValueError("unsafe output stem")
@@ -191,4 +221,4 @@ def export_structured(profile,spec,directory,*,authorized=False,stem="resume-v1"
     files=[]
     for fmt in formats:
         if fmt in data:files.append(_write_new(directory,stem+"."+fmt,data[fmt]).name)
-    return {"status":"PARTIAL","files":files,"checks":checks,"limitations":["OOXML structural checks and optional local PDF conversion; inspect actual rendered pages; PDF extraction does not certify visual order","contact consent does not authorize upload or sharing; no automatic hyperlinks or page count guarantee"]}
+    return {"status":"PARTIAL","files":files,"checks":checks,"limitations":["OOXML structural checks and optional local PDF conversion; inspect actual rendered pages; PDF extraction does not certify visual order","contact consent does not authorize upload or sharing; exact opted-in contact links only; no live link reachability or page count guarantee"]}

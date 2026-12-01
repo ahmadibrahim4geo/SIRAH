@@ -37,4 +37,15 @@ class StructuredTests(unittest.TestCase):
             self.assertNotIn(b"chat:1",(Path(td)/"resume-v1.json").read_bytes())
             self.assertNotIn(b"Private ID",(Path(td)/"resume-v1.json").read_bytes())
             with self.assertRaises(FileExistsError):export_structured(P,S,td,authorized=True)
+    def test_exact_contact_links(self):
+        p={**P,"claims":[*P["claims"],c("url","https://example.invalid/project?a=1&b=2","website"),c("unsafe","javascript:alert(1)","website")]}
+        v=layout(p,{**S,"includeContact":True,"identity":{"contactClaimIds":["x","url","unsafe"]}})
+        data=docx(v)
+        self.assertEqual(verify_docx(data,v)["linkTargets"],"PASS")
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            rel=z.read("word/_rels/document.xml.rels")
+            self.assertIn(b"https://example.invalid/project?a=1&amp;b=2",rel)
+            self.assertIn(b"mailto:candidate@example.invalid",rel)
+            self.assertNotIn(b"javascript:",rel)
+        self.assertNotIn(b'href="javascript:',html_doc(v))
 if __name__=="__main__":unittest.main()
