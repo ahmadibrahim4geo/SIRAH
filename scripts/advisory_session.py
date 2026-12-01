@@ -21,6 +21,8 @@ MODES={
 }
 def digest(value):
     return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":"),allow_nan=False).encode()).hexdigest()
+def source_digest(s):
+    return digest({k:s.get(k) for k in ("sourceId","type","locator","segments")})
 def unique_strings(xs):
     return isinstance(xs,list) and all(isinstance(x,str) and x.strip() for x in xs) and len(xs)==len(set(xs))
 def contract(mode,task_id,source_ids,*,locale="en",execution="ADVISE_ONLY",persistence=False,allowed_operations=None):
@@ -42,14 +44,16 @@ def source_record(source_id,kind,locator,segments,*,authorized=False):
     if not isinstance(segments,list) or not segments:raise ValueError("no accessible evidence")
     locations=[s.get("locator") for s in segments]
     if not unique_strings(locations) or not all(isinstance(s.get("text"),str) for s in segments):raise ValueError("invalid evidence segments")
-    return {"schemaVersion":"1.0","sourceId":source_id,"type":kind,"ownerConsent":True,"locator":locator,"accessStatus":"READ","segments":deepcopy(segments),"contentHash":digest(segments)}
+    out={"schemaVersion":"1.0","sourceId":source_id,"type":kind,"ownerConsent":True,"locator":locator,"accessStatus":"READ","segments":deepcopy(segments),"hashVersion":"2"}
+    out["contentHash"]=source_digest(out)
+    return out
 def _source_map(c,sources):
     require_operation(c,"read")
     m={}
     for s in sources:
         key=s["sourceId"]
         if key in m:raise ValueError("duplicate source")
-        if key not in c["sourceIds"] or s.get("ownerConsent") is not True or s.get("accessStatus")!="READ" or digest(s.get("segments"))!=s.get("contentHash"):
+        if key not in c["sourceIds"] or s.get("ownerConsent") is not True or s.get("accessStatus")!="READ" or s.get("hashVersion")!="2" or source_digest(s)!=s.get("contentHash"):
             raise PermissionError("unauthorized or changed source")
         m[key]=s
     return m
@@ -80,19 +84,27 @@ def decide(c,profile_version,fact,proposal,decision,sources):
     if any(decision.get(k)!=v for k,v in {"proposalId":proposal["proposalId"],"proposalVersion":proposal["version"],"inputHash":proposal["inputHash"],"scope":"confirm_fact"}.items()):
         raise ValueError("decision not bound to exact proposal")
     if decision.get("state")!="accepted" or decision.get("factConfirmed") is not True or decision.get("semanticReviewed") is not True:raise PermissionError("explicit factual confirmation and semantic review required")
-    current=_source_map(c,sources)
-    for ref in fact["evidenceRefs"]:
-        s=current.get(ref["sourceId"])
-        if not s or s["contentHash"]!=ref["sourceHash"]:raise ValueError("evidence changed")
+    rebuilt=candidate(c,sources,claim_id=fact["claimId"],subject_id=fact["subjectId"],predicate=fact["predicate"],value=fact["value"],original_text=fact["originalText"],refs=fact["evidenceRefs"])
+    if rebuilt!=fact:raise ValueError("evidence or candidate changed")
+    if not isinstance(decision.get("decisionId"),str) or not decision["decisionId"].strip():raise ValueError("decision identity required")
     confirmed=deepcopy(fact)
-    confirmed.update(verificationStatus="user_confirmed",semanticReview=True,confirmation={"decisionId":decision.get("decisionId"),"inputHash":proposal["inputHash"],"method":"explicit_user_confirmation; not independent verification"})
+    confirmed.update(verificationStatus="user_confirmed",semanticReview=True)
+    confirmed["confirmation"]={"decisionId":decision["decisionId"],"inputHash":proposal["inputHash"],"taskId":c["taskId"],"contractHash":digest(c),"profileVersion":profile_version,"factHash":digest(confirmed),"method":"explicit_user_confirmation; not independent verification"}
     return confirmed
+def verify_confirmation(f):
+    conf=f.get("confirmation",{})
+    body={k:v for k,v in f.items() if k!="confirmation"}
+    return f.get("verificationStatus")=="user_confirmed" and f.get("semanticReview") is True and bool(conf.get("decisionId")) and conf.get("factHash")==digest(body)
 def update_profile(c,profile,facts,next_version):
     require_operation(c,"update_profile")
     if not next_version or next_version==profile.get("version"):raise ValueError("new version required")
     out=deepcopy(profile);existing={f["claimId"] for f in out["claims"]}
     for f in facts:
-        if f["claimId"] in existing or f.get("verificationStatus")!="user_confirmed" or f.get("semanticReview") is not True or not f.get("confirmation",{}).get("inputHash"):raise ValueError("unconfirmed or duplicate update")
+        conf=f.get("confirmation",{})
+        if f["claimId"] in existing or not verify_confirmation(f) or conf.get("contractHash")!=digest(c) or conf.get("profileVersion")!=profile["version"]:
+            raise ValueError("unconfirmed, changed, stale or duplicate update")
+        if any(x.get("subjectId")==f.get("subjectId") and x.get("predicate")==f.get("predicate") and x.get("value")==f.get("value") and x.get("date")==f.get("date") and not x.get("supersededBy") for x in out["claims"]):
+            raise ValueError("duplicate fact; review before update")
         existing.add(f["claimId"]);out["claims"].append(deepcopy(f))
     out["parentVersion"]=profile["version"];out["version"]=next_version
     return out

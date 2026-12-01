@@ -18,4 +18,6 @@ jobs:
         with:
           persist-credentials: false
       - name: Inspect explicitly approved public SIRAH repository
+        env:
+          SIRAH_CI_READ_TOKEN: ${{ github.token }}
         run: python -m tests.live_repo_integration

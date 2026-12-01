@@ -1,5 +1,5 @@
 """Bounded, opt-in public GitHub metadata intake; no repository code execution.
-Network calls only to api.github.com. No tokens or private account scanning.
+Network calls only to api.github.com. Optional explicitly supplied read-only token; no private account scanning.
 """
 import base64, json, re, urllib.request, urllib.error, urllib.parse
 MAX_RESPONSE = 2 * 1024 * 1024
@@ -15,8 +15,13 @@ def repo_slug(url):
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}",path) or path.split("/")[1] in (".",".."):
         raise ValueError("repository slug required")
     return path
-def _get(path):
-    req=urllib.request.Request("https://api.github.com"+path,headers={"Accept":"application/vnd.github+json","User-Agent":"SIRAH-readonly"})
+def _get(path,read_token=None):
+    if not path.startswith("/repos/") or any(x in path for x in ("\r","\n","\\","..")):raise ValueError("unsafe API path")
+    headers={"Accept":"application/vnd.github+json","User-Agent":"SIRAH-readonly","X-GitHub-Api-Version":"2022-11-28"}
+    if read_token is not None:
+        if not isinstance(read_token,str) or not re.fullmatch(r"[A-Za-z0-9_\-]{8,512}",read_token):raise ValueError("invalid read token")
+        headers["Authorization"]="Bearer "+read_token
+    req=urllib.request.Request("https://api.github.com"+path,headers=headers)
     opener=urllib.request.build_opener(NoRedirect())
     with opener.open(req,timeout=15) as f:
         raw=f.read(MAX_RESPONSE+1)
@@ -33,20 +38,20 @@ def summarize_snapshot(meta, commit, languages=None, releases=None, readme=None,
         "filePathsObserved":[v["path"] for v in (tree or {}).get("tree",[]) if v.get("type")=="blob"][:1000],
         "testExecution":"NOT_RUN","verificationStatus":"extracted_pending",
         "limitations":["repository statistics and releases are not pinned to the commit; README/tree requested at revision", "observations do not establish personal authorship, proficiency, actual feature execution or release quality"]}
-def inspect_public(url,*,authorized=False):
+def inspect_public(url,*,authorized=False,read_token=None):
     if not authorized: raise PermissionError("explicit GitHub access authorization required")
     slug=repo_slug(url)
     prefix="/repos/"+slug
-    meta=_get(prefix)
-    if meta.get("private"): raise ValueError("public repositories only")
+    meta=_get(prefix,read_token)
+    if meta.get("private") is not False: raise ValueError("public repositories only")
     branch=meta["default_branch"]
-    commit=_get(prefix+"/commits/"+urllib.parse.quote(branch,safe=""))
+    commit=_get(prefix+"/commits/"+urllib.parse.quote(branch,safe=""),read_token)
     sha=commit["sha"]
     if not re.fullmatch(r"[0-9a-f]{40}",sha): raise ValueError("invalid revision")
     coverage={"metadata":"PASS","commit":"PASS"}
     def optional(key,path):
         try:
-            result=_get(path)
+            result=_get(path,read_token)
             coverage[key]="PARTIAL" if key=="releases_first_page" or key=="tree" and result.get("truncated") else "PASS"
             return result
         except (OSError,ValueError,KeyError):

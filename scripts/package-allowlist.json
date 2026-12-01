@@ -65,6 +65,7 @@
   "scripts/build_packages.py",
   "scripts/career-core.mjs",
   "scripts/document_export.py",
+  "scripts/evidence_export.py",
   "scripts/install_skill.py",
   "scripts/package-allowlist.json",
   "scripts/pdf_conversion.py",
