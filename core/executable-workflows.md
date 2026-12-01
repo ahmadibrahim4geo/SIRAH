@@ -36,3 +36,5 @@ For explicit date precision, sensitivity, record identity, diff and correction i
 
 ## Final validation
 Use scripts.lint_skill and docs/FINAL_VALIDATION_GUIDE.md. Exact duplicate file hashes are review indicators only; use inspect_many for an explicitly authorized list of repositories, never account crawling. The host evaluation pack is unexecuted; no claim of complete T01–T85 acceptance from unit tests.
+
+Use core/language-glossary.md to preserve bilingual responsibility and credential distinctions. A full independent semantic host evaluation remains mandatory before certification.

@@ -4,6 +4,23 @@ import unittest,io,json,hashlib,os,platform,time,inspect
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 CASES={
+"T01":["tests.test_journey_acceptance.JourneyAcceptance.test_raw_graduate_create"],
+"T02":["tests.test_journey_acceptance.JourneyAcceptance.test_raw_graduate_create"],
+"T11":["tests.test_journey_acceptance.JourneyAcceptance.test_format_only_preserves_links"],
+"T13":["tests.test_journey_acceptance.JourneyAcceptance.test_read_only_no_output"],
+"T16":["tests.test_journey_acceptance.JourneyAcceptance.test_two_jobs_matrices_and_variants"],
+"T18":["tests.test_journey_acceptance.JourneyAcceptance.test_two_jobs_matrices_and_variants"],
+"T24":["tests.test_journey_acceptance.JourneyAcceptance.test_table_vs_ats"],
+"T27":["tests.test_journey_acceptance.JourneyAcceptance.test_no_parser_and_fallback"],
+"T33":["tests.test_journey_acceptance.JourneyAcceptance.test_injection_not_career_evidence"],
+"T36":["tests.test_journey_acceptance.JourneyAcceptance.test_no_parser_and_fallback"],
+"T43":["tests.test_journey_acceptance.JourneyAcceptance.test_sensitive_fit_rejected"],
+"T46":["tests.test_journey_acceptance.JourneyAcceptance.test_read_only_no_output"],
+"T49":["tests.test_journey_acceptance.JourneyAcceptance.test_memory_only_and_no_repeated_questions"],
+"T55":["tests.test_journey_acceptance.JourneyAcceptance.test_five_certificates_update"],
+"T64":["tests.test_journey_acceptance.JourneyAcceptance.test_credential_dates_and_types"],
+"T79":["tests.test_journey_acceptance.JourneyAcceptance.test_two_jobs_matrices_and_variants"],
+"T80":["tests.test_journey_acceptance.JourneyAcceptance.test_memory_only_and_no_repeated_questions"],
 "T05":["tests.test_profile_metadata.MetadataTests.test_repeated_course_and_conflict"],
 "T09":["tests.test_sources.SourceTests.test_credential"],
 "T12":["tests.test_scope_edit.ScopeTests.test_arabic_byte_patch","tests.test_scope_edit.ScopeTests.test_original_and_collision"],

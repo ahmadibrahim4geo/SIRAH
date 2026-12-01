@@ -29,11 +29,20 @@ jobs:
         run: |
           node scripts/build-standalone.mjs
           git diff --exit-code -- packages/standalone
-      - name: Build private temporary source packages
+      - name: Build source-only development packages
         run: |
-          d=$(mktemp -d)
+          d="$RUNNER_TEMP/sirah-distribution"
+          mkdir "$d"
           python scripts/build_packages.py "$d" standalone
           python scripts/build_packages.py "$d" full
           python scripts/build_packages.py "$d" agent-skill
           (cd "$d" && sha256sum -c *.sha256)
           python -m scripts.privacy_scan --zip "$d"/*.zip
+
+      - name: Retain tested development packages (not a Release)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sirah-development-${{ github.sha }}
+          path: ${{ runner.temp }}/sirah-distribution/*
+          if-no-files-found: error
+          retention-days: 14

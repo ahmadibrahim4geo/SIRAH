@@ -16,3 +16,17 @@ Read LICENSE directly via GitHub connector; observed blob IDs (not dependency pi
 | jsonresume/resume-schema | LICENSE path not found | unknown |
 
 Decision remains methodological reference only; no code copied, dependency installed, or license inferred from missing file. Full dependency, security, revision and alternative review pending.
+
+## Further source review — 2026-12-01
+| Plan ID | Directly inspected material / revision evidence | Decision and limits |
+|---|---|---|
+| EXT-01 | agentskills/agentskills README blob 247e4a18e908d3bf27092f886f25c2515d84ecbc | ACCEPT_METHOD: progressive disclosure and named skill folder. README states Apache-2.0 code and CC-BY-4.0 docs; no code copied. |
+| EXT-07 | https://www.open-resume.com/resume-parser | ACCEPT_METHOD: actual PDF extraction diagnostics; no commercial ATS score, no external resume upload. Not benchmarked against OpenResume. |
+| EXT-09 | https://jsonresume.org/docs/guides/schema | ADAPT: original loss-preserving pending intake; JSON Resume uses draft-07, SIRAH internal draft-2020-12 remains separate. No claim of full schema conversion. |
+| EXT-13 | https://agentskillsatlas.com/skills/ and https://agentskillsatlas.com/docs/writing-effective-skills/ | DISCOVERY_REFERENCE: focus, triggers and source verification; not an exhaustive catalog search. |
+| EXT-14 | Meowdicine/codex-job-search-skills-template skills/ats-resume-tailor/SKILL.md blob cb231e12abcd379f214415be4b8c13cc85be9286 | ACCEPT_METHOD: private baseline, hard gates, independent application variants; reject automatic workspace searches beyond authorization and fixed keyword counts. No copy/install. |
+| EXT-15 | NoahMustafa/open-resume-agent skills/tailor.md blob 8ed7186a711d8386f0fa095b3b12b19933697741 | ACCEPT_METHOD: reviewed module selection and provenance; reject compulsory executables, heuristically inferred identity or mandatory one-page limit. No copy/install. |
+| EXT-16 | JayRHa/agent-skills resume-writer/SKILL.md blob b02af698126c7673547a429995ad445bdde7a51a | ADAPT: clear skills sections and relevant wording; REJECT ATS-pass promises, infer-the-rest guidance and pressure to quantify. MIT stated in frontmatter, full LICENSE not verified; no copy/install. |
+| EXT-17 | https://www.w3.org/International/alreq/ and https://www.w3.org/International/articles/inline-bidi-markup/index.en | ACCEPT_METHOD: genuine bidi direction and actual rendered checks; not a guarantee of PDF extraction. |
+
+Remaining references EXT-06/08/10/11/12 and full transitive or license audits are not prerequisites for the original dependency-free core: DEFER external code incorporation, no external code bundled. Optional native tools are distro-provided in disposable CI only. No inferred license for unverified material. No claim of exhaustive discovery or reuse permission.

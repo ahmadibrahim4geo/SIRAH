@@ -1,2 +1,4 @@
 # Offline schema validation
 Six core schemas strengthened: claim, profile, source, JD, decision, task contract. All 19 schemas checked against Draft 2020-12 meta-schema in optional CI. `scripts.schema_validation.validate_record(kind, record)` returns PASS/FAIL/BLOCKED, never installs packages or resolves remote references. Optional jsonschema; cross-field checks include unique claim IDs and reciprocal non-cyclic supersession. Structure does not establish semantic truth. Legacy synthetic sample normalized; do not silently migrate real user records. Remaining schemas need deeper field/domain coverage.
+
+All 19 domain schemas now include typed nested fields or enumerations where appropriate; integration validates a positive and a deliberately missing-required-field negative record for each schema, plus profile invariants. Structural validity still does not establish evidence authenticity or semantic truth.
