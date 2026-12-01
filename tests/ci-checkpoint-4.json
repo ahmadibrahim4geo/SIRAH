@@ -1,0 +1,50 @@
+{
+  "synthetic": {
+    "commit": "41a5f30d19d70757bb131302f5840d6b731d1e06",
+    "run": 46683003886,
+    "job": 142769233163,
+    "pythonPassed": 38,
+    "nodePassed": 14,
+    "packages": [
+      "standalone",
+      "full",
+      "agent-skill"
+    ],
+    "conclusion": "success"
+  },
+  "native": {
+    "commit": "fc4f91ca411e2fff1cf83b428556138de0634c98",
+    "run": 46682503738,
+    "job": 142767434037,
+    "conclusion": "success",
+    "results": [
+      {
+        "locale": "en",
+        "conversion": "PASS",
+        "pdfMarker": "PASS",
+        "pages": 1,
+        "rasterization": "PASS",
+        "ocrExecuted": "PASS",
+        "ocrWords": 9,
+        "ocrMarkerPresent": true,
+        "arabicCharactersObserved": false,
+        "orderedPresence": "PASS",
+        "visualReview": "NOT_RUN"
+      },
+      {
+        "locale": "ar",
+        "conversion": "PASS",
+        "pdfMarker": "PASS",
+        "pages": 1,
+        "rasterization": "PASS",
+        "ocrExecuted": "PASS",
+        "ocrWords": 9,
+        "ocrMarkerPresent": true,
+        "arabicCharactersObserved": true,
+        "orderedPresence": "PASS",
+        "visualReview": "NOT_RUN"
+      }
+    ]
+  },
+  "acceptancePlan": "PARTIAL"
+}

@@ -1,0 +1,21 @@
+name: SIRAH public repository smoke test
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'adapters/github_snapshot.py'
+      - 'tests/live_repo_integration.py'
+      - '.github/workflows/live-repo.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-repo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Inspect explicitly approved public SIRAH repository
+        run: python -m tests.live_repo_integration

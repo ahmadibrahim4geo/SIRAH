@@ -8,3 +8,10 @@
 - Standalone/full package builder and synthetic CI (29 Python + 14 Node checks, rebuild and checksums passed at 41cc0a6).
 - Structured Classic Professional Blue and ATS templates, RTL headings, flexible section order, optional expertise grid, explicit contact consent.
 - No native host certification, complete semantic evaluation, production release or final license.
+
+## Checkpoint 4
+- Structured PDF conversion and native bilingual synthetic extraction/OCR verified.
+- Source-quote and version-bound advisory decision ledger; scope isolation.
+- Explicit package allowlist, standard agent-skill ZIP, six safe project installers, 52 deterministic cases passed.
+- Complete 85-case coverage matrix; live repository smoke workflow and tree revision correction.
+- Actual native host dialogue, visual review, schema validation, security audit and release remain pending.

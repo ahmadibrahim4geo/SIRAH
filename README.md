@@ -16,19 +16,19 @@
 
 > Improve how professional facts are presented — never invent the facts themselves.
 
-**Status:** Development checkpoint 3; not a production release. [Verified synthetic CI](https://github.com/ahmadibrahim4geo/SIRAH/actions/runs/46679599539): 29 Python + 14 Node tests passed, standalone rebuild and both package checksums passed for commit `41cc0a6`.
+**Status:** Development checkpoint 4; not a production release. [Synthetic CI](https://github.com/ahmadibrahim4geo/SIRAH/actions/runs/46683003886): 52 tests passed and three ZIP checksums passed at `41a5f30`. [Native CI](https://github.com/ahmadibrahim4geo/SIRAH/actions/runs/46682503738): bilingual PDF conversion, extraction and OCR passed on synthetic fixtures at `fc4f91c`.
 
 | Component | Current state |
 | --- | --- |
-| Governance, advisory and professional roles | Instructional core authored |
+| Governance, advisory and professional roles | Instructional core plus executable scope, source and decision ledger |
 | Specialist skills | 29 instruction modules |
 | Data models | 19 initial JSON schemas |
 | Career profile and variants | Evidence-linked exact selection, versioned additions and confirmed correction |
 | Job requirements | Explicit heading/bullet candidate extraction, reviewed matching and unknown gaps |
 | Templates | Classic Professional Blue and ATS-minimal structured DOCX/HTML prototypes; configurable sections and optional expertise grid |
 | Intake | Bounded TXT/MD/CSV/basic DOCX/raw XLSX; credential candidates; optional PDF/OCR and public GitHub metadata paths |
-| Document export | Structured and linear DOCX/HTML/TXT/MD/JSON, structural checks; optional local PDF conversion (linear path; actual conversion not yet tested) |
-| Standalone and full source packages | Builder and checksums verified in CI; native host tests pending |
+| Document export | Structured and linear DOCX/HTML/TXT/MD/JSON, structural checks; optional local PDF conversion for structured and linear; structured bilingual conversion tested |
+| Standalone, full and agent-skill packages | Three ZIP builders/checksums verified; six project-path installs tested, native host discovery pending |
 
 ## Workflow
 
@@ -36,7 +36,7 @@ Authorized inputs → scope and discovery → interactive advisory → evidence-
 
 ## Start here
 
-Read [SKILL.md](SKILL.md) for the framework or use [standalone instructions](packages/standalone/SIRAH.md) in a text-only assistant. Local tests: `python -m unittest discover -s tests -p 'test_*.py'` and `node --test tests/*.test.mjs`. See [local adapters](docs/LOCAL_ADAPTERS.md), [document export](docs/DOCUMENT_EXPORT.md), [structured templates](docs/STRUCTURED_TEMPLATES.md), and [execution workflows](core/executable-workflows.md). See [user guide](docs/USER_GUIDE.en.md), [tracker](docs/IMPLEMENTATION_TRACKER.md), [traceability](docs/REQUIREMENTS_TRACEABILITY.md) and [acceptance](docs/ACCEPTANCE_REPORT.md).
+Read [SKILL.md](SKILL.md) for the framework or use [standalone instructions](packages/standalone/SIRAH.md) in a text-only assistant. Local tests: `python -m unittest discover -s tests -p 'test_*.py'` and `node --test tests/*.test.mjs`. See [local adapters](docs/LOCAL_ADAPTERS.md), [document export](docs/DOCUMENT_EXPORT.md), [structured templates](docs/STRUCTURED_TEMPLATES.md), and [execution workflows](core/executable-workflows.md), [advisory ledger](docs/ADVISORY_LEDGER.md) and [platform installation](docs/PLATFORM_INSTALLATION.md). See [user guide](docs/USER_GUIDE.en.md), [tracker](docs/IMPLEMENTATION_TRACKER.md), [traceability](docs/REQUIREMENTS_TRACEABILITY.md) and [acceptance](docs/ACCEPTANCE_REPORT.md) and [85-case matrix](docs/ACCEPTANCE_MATRIX.md).
 
 ## Privacy and portability
 

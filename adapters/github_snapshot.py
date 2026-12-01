@@ -57,9 +57,20 @@ def inspect_public(url,*,authorized=False):
     rm=optional("readme",prefix+"/readme?ref="+sha)
     readme=None
     if rm and rm.get("encoding")=="base64":
-        try: readme=base64.b64decode(rm["content"]).decode("utf-8")[:50000]
+        try:
+            decoded=base64.b64decode(rm["content"]).decode("utf-8")
+            readme=decoded[:50000]
+            if len(decoded)>50000:coverage["readme"]="PARTIAL"
         except (ValueError,KeyError,UnicodeError): coverage["readme"]="BLOCKED"
-    tree=optional("tree",prefix+"/git/trees/"+sha+"?recursive=1")
+    else:
+        coverage["readme"]="BLOCKED"
+    tree_sha=commit.get("commit",{}).get("tree",{}).get("sha")
+    tree=None
+    if isinstance(tree_sha,str) and re.fullmatch(r"[0-9a-f]{40}",tree_sha):
+        tree=optional("tree",prefix+"/git/trees/"+tree_sha+"?recursive=1")
+        if tree and len(tree.get("tree",[]))>1000:coverage["tree"]="PARTIAL"
+    else:
+        coverage["tree"]="BLOCKED"
     result=summarize_snapshot(meta,commit,languages,releases,readme,tree)
     result["coverage"]=coverage
     result["status"]="PARTIAL"
