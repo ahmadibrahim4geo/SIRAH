@@ -1,0 +1,2 @@
+# Capability preflight
+Text-only: use self-contained rules, private in-session draft, no claims of filesystem, OCR or export. Upload host: read actual accessible files, report coverage. Local agent: authorized roots only, verified parsers and export tools; no automatic install. GitHub/web: authorized sources and revision, pagination, no bypass. Hybrid: separate private data from public retrieval. Persistent session opt-in only. Detect actual tools and versions; list unavailable operations and alternative. Platform installations remain NOT_RUN until real host tests.

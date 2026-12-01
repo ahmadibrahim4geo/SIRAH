@@ -1,0 +1,2 @@
+# Mandatory gates
+G1 scope and real capability; G2 authorized sources and inventory; G3 claim-specific support and attribution; G4 approved substantive decisions; G5 language parity and scope diff; G6 job gaps and ATS checks (separate); G7 actual export and extraction plus visual review; G8 delivery and privacy. Block unsupported additions; preserve original. If visual review, parser or actual host testing unavailable mark NOT_RUN. Never substitute mockups for exported documents.

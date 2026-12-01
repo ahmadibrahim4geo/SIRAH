@@ -1,0 +1,2 @@
+# Security and privacy
+Do not submit real resumes, credentials, personal records or secrets as issues or test fixtures. Use synthetic examples. Do not run untrusted macros or repository code. Report vulnerabilities privately to the maintainer using GitHub's private reporting mechanism if available; otherwise request a private channel without disclosing sensitive details. Do not claim the project is security-certified.

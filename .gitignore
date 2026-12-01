@@ -1,0 +1,17 @@
+# Private career workspaces and generated data
+.env
+.env.*
+*.pem
+*.key
+source/
+profile/
+drafts/
+jobs/
+exports/
+audit/
+private/
+workspace/
+dist/
+__pycache__/
+node_modules/
+.DS_Store
