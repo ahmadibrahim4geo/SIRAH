@@ -30,4 +30,5 @@ jobs:
           d=$(mktemp -d)
           python scripts/build_packages.py "$d" standalone
           python scripts/build_packages.py "$d" full
+          python scripts/build_packages.py "$d" agent-skill
           (cd "$d" && sha256sum -c *.sha256)

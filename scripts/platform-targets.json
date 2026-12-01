@@ -1,0 +1,36 @@
+{
+  "reviewDate": "2026-12-01",
+  "kind": "project-scope agent skill directory, not native plugin store package",
+  "targets": {
+    "codex": {
+      "path": ".agents/skills/sirah",
+      "docs": "https://developers.openai.com/api/reference/cli",
+      "hostTest": "NOT_RUN"
+    },
+    "claude-code": {
+      "path": ".claude/skills/sirah",
+      "docs": "https://code.claude.com/docs/en/skills",
+      "hostTest": "NOT_RUN"
+    },
+    "gemini-cli": {
+      "path": ".gemini/skills/sirah",
+      "docs": "https://geminicli.com/docs/cli/tutorials/skills-getting-started/",
+      "hostTest": "NOT_RUN"
+    },
+    "cursor": {
+      "path": ".cursor/skills/sirah",
+      "docs": "https://cursor.com/docs/agent-sdk/reference/skills",
+      "hostTest": "NOT_RUN"
+    },
+    "opencode": {
+      "path": ".opencode/skills/sirah",
+      "docs": "https://opencode.ai/docs/skills",
+      "hostTest": "NOT_RUN"
+    },
+    "github-copilot": {
+      "path": ".github/skills/sirah",
+      "docs": "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills",
+      "hostTest": "NOT_RUN"
+    }
+  }
+}

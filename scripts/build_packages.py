@@ -2,20 +2,21 @@
 from pathlib import Path
 import hashlib, json, re, zipfile, argparse
 ROOT=Path(__file__).resolve().parents[1]
-STATIC={"README.md","README.ar.md","AGENTS.md","SKILL.md","NOTICE.md","SECURITY.md","ROADMAP.md","CHANGELOG.md","CONTRIBUTING.md"}
-DIRS={"core":{".md",".json"},"skills":{".md"},"schemas":{".json"},"scripts":{".py",".mjs"},"adapters":{".py"},"templates":{".json",".md"},"docs":{".md"},"packages/standalone":{".md"}}
+ALLOWLIST=ROOT/"scripts/package-allowlist.json"
 def paths(kind):
     if kind=="standalone":
         return [ROOT/"packages/standalone/SKILL.md",ROOT/"packages/standalone/SIRAH.md"]
-    if kind!="full": raise ValueError("unknown package")
-    out=[ROOT/x for x in sorted(STATIC) if (ROOT/x).is_file()]
-    for directory,exts in DIRS.items():
-        for p in (ROOT/directory).rglob("*"):
-            rel=p.relative_to(ROOT)
-            if any(x.startswith(".") or x in {"__pycache__","private","profile","exports","source","workspace","drafts","jobs","audit","dist"} for x in rel.parts):
-                continue
-            if p.is_file() and p.suffix in exts:out.append(p)
-    return sorted(set(out))
+    if kind not in {"full","agent-skill"}:raise ValueError("unknown package")
+    approved=json.loads(ALLOWLIST.read_text(encoding="utf-8"))
+    if not isinstance(approved,list) or len(approved)!=len(set(approved)):raise ValueError("invalid source allowlist")
+    out=[]
+    for name in approved:
+        if not isinstance(name,str) or "\\" in name or name.startswith("/") or any(x in ("",".","..","private","profile","exports","source","workspace","drafts","jobs","audit","dist") or x.startswith(".") for x in name.split("/")):
+            raise ValueError("unsafe allowlist member")
+        p=ROOT/name
+        if not p.is_file() or not p.resolve().is_relative_to(ROOT):raise ValueError("missing or unsafe approved source")
+        out.append(p)
+    return sorted(out)
 def build(outdir,kind):
     outdir=Path(outdir).resolve(strict=True)
     if outdir.is_relative_to(ROOT):raise ValueError("output outside repo required")
@@ -26,9 +27,10 @@ def build(outdir,kind):
             raise ValueError("linked source rejected")
         name=p.relative_to(ROOT).as_posix()
         if kind=="standalone":name=p.name
+        if kind=="agent-skill":name="sirah/"+name
         data[name]=p.read_bytes()
     manifest={"kind":kind,"status":"development_snapshot_not_host_certified","files":[{"path":n,"sha256":hashlib.sha256(b).hexdigest(),"bytes":len(b)} for n,b in sorted(data.items())]}
-    data["MANIFEST.json"]=json.dumps(manifest,indent=2,sort_keys=True).encode()+b"\n"
+    data["sirah/MANIFEST.json" if kind=="agent-skill" else "MANIFEST.json"]=json.dumps(manifest,indent=2,sort_keys=True).encode()+b"\n"
     dest=outdir/f"sirah-{kind}.zip"
     with dest.open("xb") as f,zipfile.ZipFile(f,"w",compression=zipfile.ZIP_DEFLATED) as z:
         for name,body in sorted(data.items()):
@@ -39,4 +41,4 @@ def build(outdir,kind):
     return manifest
 if __name__=="__main__":
     p=argparse.ArgumentParser(description="Build source-only development package in an external directory")
-    p.add_argument("directory");p.add_argument("kind",choices=["standalone","full"]);a=p.parse_args();print(json.dumps({"files":len(build(a.directory,a.kind)["files"])}))
+    p.add_argument("directory");p.add_argument("kind",choices=["standalone","full","agent-skill"]);a=p.parse_args();print(json.dumps({"files":len(build(a.directory,a.kind)["files"])}))
